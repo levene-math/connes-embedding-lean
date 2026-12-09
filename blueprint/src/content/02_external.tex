@@ -1,0 +1,229 @@
+\section{The library \texorpdfstring{\lib{MIPRE}}{MIPRE} and what this development adds}
+\label{sec:external}
+
+The proof depends on the library \lib{MIPRE}~\cite{MIPRE} of Vidick, which formalises the theorem $\MIPstar=\RE$ of
+Ji, Natarajan, Vidick, Wright and Yuen~\cite{JNVWY20}. This section compares our proof with \lib{MIPRE} and lists the \lib{MIPRE} results used.
+
+\subsection{How the proof compares with \texorpdfstring{\lib{MIPRE}}{MIPRE}}
+
+Each item is a step of the proof, in order, followed by the results of this blueprint that it refers to. \emph{Used} means that our Lean files apply \lib{MIPRE} declarations unchanged.
+\emph{Adapted} means that our Lean files have their own statements and proofs, which follow a \lib{MIPRE} proof about the
+commuting-operator value. \emph{Not in MIPRE} means that the pinned commit has no counterpart, which says nothing about
+the literature. \emph{Literature} means that the argument is taken from the cited paper. Our own declarations are in the namespace \texttt{NonmatricialTrace} and its subnamespaces, among them \leannsdir{NonmatricialTrace.Tracial}{NonmatricialTrace/Tracial}, \leannsdir{NonmatricialTrace.PSSTW}{NonmatricialTrace/PSSTW} and
+\leannsdir{NonmatricialTrace.KPS}{NonmatricialTrace/KPS}, and in \texttt{UnivCStar}. No file of \lib{MIPRE} is modified, and nothing is added to its namespace \texttt{MIPRE}.
+
+\begin{enumerate}
+\item \textbf{Games, strategies and values.} \emph{Used.} Synchronous games, synchronous and tracial strategies, the values
+$\omqs\leq\omqcs\leq\omqc\leq1$ and the quantum value $\omq$ (Definition~\ref{def:strategies} and Lemma~\ref{lem:tracial-le-co}).
+
+\item \textbf{The halting reduction.} \emph{Used}, as a black box. It is the one place where $\MIPstar=\RE$ enters (Theorem~\ref{thm:halting}).
+
+\item \textbf{The cone, its Archimedean property and separation.} \emph{Used and adapted.} \lib{MIPRE} has the cone of the bipartite
+POVM measurement algebra, its Archimedean property, a separation lemma and cone states. We use these, and adapt the algebra and
+the cone. Our algebra has one measurement family, and it is \lib{MIPRE}'s algebra with Bob's question and answer sets empty and added PVM orthogonality
+relations. Our \emph{tracial cone} (Definition~\ref{def:tracial-cone}) adds commutators, linearly and not as an ideal. It is not in \lib{MIPRE}. See Definition~\ref{def:measurement-algebra} and Lemma~\ref{lem:separation}.
+
+\item \textbf{The Positivstellensatz.} \emph{Adapted} from \leandecl{MIPRE.Tsirelson.sub_gamePoly_mem_cone_of_lt}.
+The hypothesis is that every tracial-cone state has value below $r$ (Lemma~\ref{lem:tracial-positivstellensatz}).
+
+\item \textbf{Exact certificates.} \emph{Used and adapted.} We use \lib{MIPRE}'s dominance condition, its rounding of coefficients to
+Gaussian integers and its decomposition of cone elements. Soundness and completeness are adapted from
+\leandecl{MIPRE.Tsirelson.commutingOperatorValue_lt_of_certificate} and \leandecl{MIPRE.Tsirelson.exists_certificate_of_lt}.
+A certificate has one more summand, a linear combination, with Gaussian-integer coefficients, of commutators $[u,v]$ of words $u,v$. This summand is not in \lib{MIPRE}. See Lemma~\ref{lem:dominance-rounding}, Definition~\ref{def:certificate} and Proposition~\ref{prop:certificate-iff}.
+
+\item \textbf{The coded check and recursive enumerability.} \emph{Used and adapted.} We use \lib{MIPRE}'s coded polynomials, its
+Gaussian-integer arithmetic, its coded dominance test and its lemma on recursive enumerability. We rebuild on the same plan the
+relation index, the certificate type, the validity test, the decoding and the check, with soundness and completeness.
+The result is that $\{(g,p,q):\omqcs(\game_g)<p/q\}$ is recursively enumerable, which corresponds to \leandecl{MIPRE.commutingUpperRE}. See Definition~\ref{def:codes} and Theorem~\ref{thm:separation-tracial}.
+
+\item \textbf{From tracial-cone states to tracial strategies.} \emph{Used, adapted and not in \lib{MIPRE}.} We use the commuting-operator strategy
+that \lib{MIPRE} attaches to a cone state by the GNS construction. The GNS algebra with its trace, the resulting tracial strategy, the
+equality of the tracial-cone value with $\omqcs$ and the attainment of the supremum are not in \lib{MIPRE}, which goes only from a tracial strategy to a commuting-operator strategy (Lemma~\ref{lem:tracial-le-co}). The equality says that the supremum of the payoff over tracial-cone states is the tracial value $\omqcs$, and the attainment says that some tracial-cone state reaches it. Both are due to Dykema and Paulsen~\cite[Proposition 4.2]{DykemaPaulsen16}, who prove them for tracial states of a universal algebra. \lib{MIPRE}'s commuting-repetition code has an analogous argument that the vector state is tracial on the closure of a GNS representation. Compactness of the space of tracial-cone states is adapted from \lib{MIPRE}'s state space. See Lemma~\ref{lem:tracial-cone-value-eq-comm} and Corollary~\ref{cor:sync-witness}.
+
+\item \textbf{The fixed-point argument.} \emph{Adapted} from the theorem \\ \leandecl{MIPRE.exists_quantumValue_le_half_commutingOperatorValue_eq_one}.
+The upper semidecider is the one of the previous items. See Theorem~\ref{thm:separation-tracial}.
+
+\item \textbf{The correlation lies in $C^s_{qc}$ and outside $C_{qa}$.} \emph{Used.} \lib{MIPRE}'s passage from a tracial strategy to a
+commuting-operator strategy, its sets $C_q$, $C_{qa}$, $C_{qc}$ and the fact that a correlation with payoff above $\omq$ is not in $C_{qa}$. See Corollary~\ref{cor:sync-witness}.
+
+\item \textbf{Traces on the universal algebra.} \emph{Literature.} The correspondence between synchronous correlations and tracial
+states is that of Paulsen, Severini, Stahlke, Todorov and Winter~\cite{PSSTW16}, in Section~\ref{sec:literature}, Lemma~\ref{lem:universal-trace-cqc}.
+
+\item \textbf{Approximately matricial traces.} \emph{Literature.} Spectral rounding with the constant $2$ is from Frei~\cite{Frei22}
+and the deformation of approximate projective measurements is from Kim, Paulsen and Schafhauser~\cite{KPS18}, in Section~\ref{sec:literature}, Lemma~\ref{lem:spectral-rounding}, Theorem~\ref{thm:pvm-deformation} and Theorem~\ref{thm:approx-matricial-cqa}.
+\lib{MIPRE} has the orthogonalization of POVMs of de la Salle~\cite{dlS22}, which needs the measurement to sum exactly to $1$ and does not
+apply directly to the approximately normalised families here.
+
+\item \textbf{The universal algebra and the final statement.} \emph{Not in \lib{MIPRE}.} The universal C*-algebra is built in the
+library \leandir{UnivCStar} of this repository. See Theorem~\ref{thm:pvm-universal-instance}, Theorem~\ref{thm:master} and Corollary~\ref{cor:challenge}.
+\end{enumerate}
+
+Table~\ref{tab:modified} shows which of our files adapt which files of \lib{MIPRE}, and the results of this blueprint that rest on them. The licence terms are stated in the file headers.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.45\linewidth}l@{}}
+\hline
+Lean file here & Adapted \lib{MIPRE} file & Results \\
+\hline
+\leanfilex{NonmatricialTrace/Tracial/Cone.lean}{Cone.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/Algebra.lean}{Foundations/Tsirelson/Algebra.lean} & Def.~\ref{def:tracial-cone} \\
+\leanfilex{NonmatricialTrace/Tracial/Positivstellensatz.lean}{Positivstellensatz.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/Algebra.lean}{Foundations/Tsirelson/Algebra.lean}\newline \mipfilex{MIPRE/Foundations/Tsirelson/Positivstellensatz.lean}{Foundations/Tsirelson/Positivstellensatz.lean} & Lem.~\ref{lem:tracial-positivstellensatz} \\
+\leanfilex{NonmatricialTrace/Tracial/Certificate.lean}{Certificate.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/Certificate.lean}{Foundations/Tsirelson/Certificate.lean}\newline \mipfilex{MIPRE/Foundations/Tsirelson/Positivstellensatz.lean}{Foundations/Tsirelson/Positivstellensatz.lean} & Def.~\ref{def:certificate}, Prop.~\ref{prop:certificate-iff} \\
+\leanfilex{NonmatricialTrace/Tracial/WordCommutators.lean}{WordCommutators.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/Certificate.lean}{Foundations/Tsirelson/Certificate.lean} & Prop.~\ref{prop:certificate-iff} \\
+\leanfilex{NonmatricialTrace/Tracial/Attainment.lean}{Attainment.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/Closed.lean}{Foundations/Tsirelson/Closed.lean} & Cor.~\ref{cor:sync-witness} \\
+\leanfilex{NonmatricialTrace/Tracial/CodedPoly.lean}{CodedPoly.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/CodedPoly.lean}{Foundations/Tsirelson/CodedPoly.lean} & Thm.~\ref{thm:separation-tracial} \\
+\leanfilex{NonmatricialTrace/Tracial/CodedSemantics.lean}{CodedSemantics.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/UpperRE.lean}{Foundations/Tsirelson/UpperRE.lean} & Thm.~\ref{thm:separation-tracial} \\
+\leanfilex{NonmatricialTrace/Tracial/SyncSeparation.lean}{SyncSeparation.lean} & \mipfilex{MIPRE/Foundations/Tsirelson/Separation.lean}{Foundations/Tsirelson/Separation.lean} & Thm.~\ref{thm:separation-tracial} \\
+\hline
+\end{tabular}
+\caption{Lean files in \leandirx{NonmatricialTrace/Tracial} that adapt files in \mipdir{MIPRE} at the pinned commit, and the results of this blueprint that rest on them.}
+\label{tab:modified}
+\end{table}
+
+\subsection{Results used from \texorpdfstring{\lib{MIPRE}}{MIPRE}}
+
+The nodes below are the main \lib{MIPRE} definitions and results that our declarations reference. Each names the \lib{MIPRE} declarations
+where the proof is found.
+
+A \emph{game} $\game=(\mX,\mY,\mA,\mB,\pi,V)$ has question alphabets $\mX,\mY$, answer alphabets $\mA,\mB$, a
+probability distribution $\pi$ on $\mX\times\mY$ and an acceptance predicate
+$V:\mX\times\mY\times\mA\times\mB\to\{0,1\}$. A \emph{correlation} is a function $p:\mX\times\mY\times\mA\times\mB\to\R$, written $p(a,b|x,y)$.
+Its \emph{payoff} in $\game$ is $\sum_{x,y,a,b}\pi(x,y)V(x,y,a,b)\,p(a,b|x,y)$.
+
+\subsection{Games, strategies and correlation sets}
+
+\begin{definition}[Games, strategies and values]
+\label{def:strategies}
+\lean{MIPRE.SynchronousGame, MIPRE.SynchronousGame.toGame, MIPRE.SyncStrategy, MIPRE.SyncStrategy.value, MIPRE.syncValue,
+  MIPRE.CommutingStrategy, MIPRE.CommutingStrategy.value, MIPRE.commValue, MIPRE.syncValue_le_commValue,
+  MIPRE.CommutingOperatorStrategy, MIPRE.Game.payoff, MIPRE.Cq, MIPRE.Cqa, MIPRE.Cqc, MIPRE.payoff_le_quantumValue_of_mem_Cqa}
+\leanok
+A game is \emph{synchronous} if $\mX=\mY$, $\mA=\mB$ and $V(x,x,a,b)=0$ whenever $a\neq b$, and then we write $\game=(\mX,\mA,\pi,V)$.
+A strategy gives a correlation, and the value of $\game$ for a kind of strategy is the supremum of the payoffs of the correlations
+of these strategies. There are four kinds.
+\begin{itemize}
+\item A \emph{synchronous strategy} is a dimension $d\geq1$ and a projective measurement $\{E_{xa}\}_{a\in\mA}$ in $M_d(\C)$ for each
+$x\in\mX$. Its correlation is $p(a,b|x,y)=\operatorname{tr}_d(E_{xa}E_{yb})$ and the value is $\omqs(\game)$.
+\item A \emph{tracial strategy} is a unital C*-algebra $\alg$ with a tracial state $\tau$ and a projective measurement
+$\{E_{xa}\}_{a\in\mA}$ in $\alg$ for each $x$. Its correlation is $p(a,b|x,y)=\tau(E_{xa}E_{yb})$, which is
+real and nonnegative since $\tau(E_{xa}E_{yb})=\tau(E_{xa}E_{yb}E_{xa})$, and the value is $\omqcs(\game)$. \lib{MIPRE} calls these commuting
+strategies. A synchronous strategy is the case $\alg=M_d(\C)$, $\tau=\operatorname{tr}_d$, so $\omqs(\game)\leq\omqcs(\game)$.
+\item A \emph{commuting-operator strategy} is a Hilbert space $\mH$, a unit vector $\ket\psi\in\mH$ and POVMs
+$\{E_{xa}\}_a$ and $\{F_{yb}\}_b$ on $\mH$ with $E_{xa}F_{yb}=F_{yb}E_{xa}$ for all $x,y,a,b$. Its correlation is
+$p(a,b|x,y)=\bra\psi E_{xa}F_{yb}\ket\psi$ and the value is $\omqc(\game)$.
+\item A \emph{tensor-product strategy} is a finite-dimensional one, with $E_{xa}\ot F_{yb}$ in place of $E_{xa}F_{yb}$, and the value is $\omq(\game)$.
+\end{itemize}
+The set $C_q$ is the set of correlations of tensor-product strategies, $C_{qa}$ is its closure and $C_{qc}$ is the set of correlations of
+commuting-operator strategies. Their elements are probability distributions $p(\cdot,\cdot|x,y)$ for each $(x,y)$. A correlation is
+\emph{synchronous} if $\mX=\mY$, $\mA=\mB$ and $p(a,b|x,x)=0$ for $a\neq b$, and $C^s_q$, $C^s_{qa}$, $C^s_{qc}$ are the synchronous
+elements of $C_q$, $C_{qa}$, $C_{qc}$. The payoff of an element of $C_{qa}$ is at most $\omq(\game)$.
+\end{definition}
+
+\begin{lemma}[Tracial strategies are commuting-operator strategies]
+\label{lem:tracial-le-co}
+\uses{def:strategies}
+\lean{MIPRE.CommutingStrategy.toCommutingOperatorStrategy,
+  MIPRE.CommutingStrategy.correlation_toCommutingOperatorStrategy,
+  MIPRE.CommutingStrategy.value_toCommutingOperatorStrategy,
+  MIPRE.commValue_le_commutingOperatorValue, MIPRE.commutingOperatorValue_le_one}
+\leanok
+By the GNS construction, a tracial strategy gives a commuting-operator strategy with the same correlation. Hence
+$\omqcs(\game)\leq\omqc(\game)\leq1$.
+\end{lemma}
+\inmipre
+
+\subsection{The cone of the measurement algebra}
+
+\begin{definition}[The measurement algebra, its cone and the GNS strategy]
+\label{def:measurement-algebra}
+\uses{def:strategies}
+\lean{MIPRE.NCPoly, MIPRE.NCPoly.eval, MIPRE.NCPoly.relSpan, MIPRE.NCPoly.qmod,
+  MIPRE.Tsirelson.Gen, MIPRE.Tsirelson.rels, MIPRE.Tsirelson.cone, MIPRE.Tsirelson.IsConeState,
+  MIPRE.Tsirelson.stateStrategy, MIPRE.Tsirelson.IsConeState.toState, MIPRE.Tsirelson.IsConeState.genData}
+\leanok
+Let $\C\langle e_{xa},f_{yb}\rangle$ be the algebra of noncommutative polynomials, with the involution that conjugates
+coefficients, reverses words and fixes the variables. Let $I$ be the two-sided ideal generated by the relations
+$\sum_ae_{xa}-1$, $\sum_bf_{yb}-1$ and $[e_{xa},f_{yb}]$. The \emph{cone} $K$ is generated by the elements $s^*s$, $s^*e_{xa}s$,
+$s^*f_{yb}s$, the elements of $I$ and the anti-hermitian elements. A \emph{cone state} is a linear functional $L$ with
+$L(1)=1$ and $\operatorname{Re}L\geq0$ on $K$. The GNS construction turns a cone state $L$ into a commuting-operator strategy,
+whose POVMs $E_{xa},F_{yb}$ are the images of $e_{xa},f_{yb}$ and in which $\langle\psi|E_{xa}F_{yb}|\psi\rangle=L(e_{xa}f_{yb})$.
+\end{definition}
+\inmipre
+
+\begin{lemma}[The cone is Archimedean]
+\label{lem:cone-archimedean}
+\uses{def:measurement-algebra}
+\lean{MIPRE.NCPoly.star_mul_mul_mem_qmod_of_mem, MIPRE.Tsirelson.cone_archimedean}
+\leanok
+For every polynomial $s$ the set $s^*Ks=\{s^*ks:k\in K\}$ is contained in $K$. For every polynomial $y$ there is a real number $N$ such that
+$N\cdot1+y\in K$.
+\end{lemma}
+\inmipre
+
+\begin{lemma}[Separation from an Archimedean cone]
+\label{lem:separation}
+\lean{MIPRE.exists_separating_functional_of_archimedean}
+\leanok
+Let $K$ be a convex cone containing $0$ in a real vector space. Let $u\in K$ be such that for every $y$ some real $N$ has
+$Nu+y\in K$, and let $h\notin K$. Then some real linear functional $L$ has $L(u)=1$, $L\geq0$ on $K$ and $L(h)\leq0$. This follows by applying M.~Riesz's extension theorem, which is \texttt{riesz\_extension} in Mathlib, to the cone generated by $K$ and $-h$.
+\end{lemma}
+\inmipre
+
+\begin{lemma}[Dominance]
+\label{lem:dominance}
+\uses{def:measurement-algebra,lem:cone-archimedean}
+\lean{MIPRE.Tsirelson.Dominant, MIPRE.Tsirelson.dominant_iff, MIPRE.Tsirelson.dominant_smul_one_add,
+  MIPRE.Tsirelson.re_map_ge_of_norm_le}
+\leanok
+A polynomial $z=\sum_wz_ww$ is \emph{dominant} if $m(z):=\operatorname{Re}z_1-\sum_{w\neq1}(|\operatorname{Re}z_w|+|\operatorname{Im}z_w|)>0$.
+Every cone state $L$ has $|L(w)|\leq1$ on words, and then $\operatorname{Re}L(z)\geq m(z)$.
+\end{lemma}
+\inmipre
+
+\begin{lemma}[Decomposition and rounding]
+\label{lem:dominance-rounding}
+\uses{def:measurement-algebra}
+\lean{MIPRE.Tsirelson.sosPoly, MIPRE.Tsirelson.idealPoly,
+  MIPRE.Tsirelson.exists_decomp_of_mem_qmod, MIPRE.Tsirelson.exists_idealPoly_eq_of_mem_relSpan,
+  MIPRE.Tsirelson.roundC, MIPRE.Tsirelson.roundPoly, MIPRE.Tsirelson.roundSos, MIPRE.Tsirelson.roundIdeal,
+  MIPRE.Tsirelson.exists_roundC_eq, MIPRE.Tsirelson.exists_coeff_roundPoly_eq,
+  MIPRE.Tsirelson.l1_sq_smul_sosPoly_sub_le, MIPRE.Tsirelson.l1_sq_smul_idealPoly_sub_le,
+  MIPRE.Tsirelson.l1_sq_smul_sub_roundC_le}
+\leanok
+Every element of $K$ has the form $\sum_is_i^*g_is_i+\sum_tc_tu_t\rho_tv_t$ plus an anti-hermitian element, with $g_i\in\{1,e_{xa},f_{yb}\}$, $c_t\in\C$, words $u_t,v_t$ and relations $\rho_t$. For such a sum $z$ and an integer $N\geq1$, rounding the coefficients of $Ns_i$ and of $N^2c_t$ to
+Gaussian integers changes $N^2z$ by an element of $\ell^1$ norm at most $CN$, where $C$ depends on the $s_i$ and the $\rho_t$ but not on $N$.
+\end{lemma}
+\inmipre
+
+\begin{definition}[Codes for games and polynomials]
+\label{def:codes}
+\uses{def:strategies,lem:dominance}
+\lean{HaltingGameValue.GameData, HaltingGameValue.GameData.syncGame, HaltingGameValue.GameData.game,
+  MIPRE.Tsirelson.Coded.Letter, MIPRE.Tsirelson.Coded.CPoly, MIPRE.Tsirelson.Coded.IsDominant,
+  MIPRE.Tsirelson.Coded.ValidCPoly, MIPRE.ValueApprox.GInt}
+\leanok
+These are the finite encodings by which a Turing machine can output games and test certificates, so that sets of games and of
+certificates can be recursively enumerable.
+A \emph{game description} is a finite encoding $g=(n_\mX,n_\mA,w,\mathrm{acc})$ of a synchronous game $\game_g$. Here $n_\mX,n_\mA\in\N$, the list $w$ consists of
+triples $(x,y,k)$ of natural numbers and $\mathrm{acc}$ is a list of quadruples $(x,y,a,b)$ of natural numbers. The game $\game_g$ has
+$\mX=\{0,\dots,n_\mX\}$ and $\mA=\{0,\dots,n_\mA\}$. The distribution $\pi$ is proportional to the weights $k$,
+summed over the triples with the same $(x,y)$, and is the point mass at $(0,0)$ if all weights of pairs in $\mX\times\mX$ vanish. The predicate $V$
+accepts the quadruples in $\mathrm{acc}$, except that $V(x,x,a,b)=0$ for $a\neq b$.
+A \emph{Gaussian integer} is a number $m+ni$ with $m,n\in\Z$. A \emph{coded polynomial} is a finite list of terms, each a Gaussian integer
+and a word of natural-number letters. \lib{MIPRE} defines the arithmetic of coded polynomials and tests of dominance and validity, and shows that they
+are primitive recursive.
+\end{definition}
+\inmipre
+
+\begin{theorem}[Halting reduction, {\cite[Theorem 12.6]{JNVWY20}}]
+\label{thm:halting}
+\uses{def:codes,def:strategies}
+\lean{MIPRE.Halting.halting_reduction_both_of, MIPRE.Cost.selfUniversal, MIPRE.gapCompression,
+  HaltingGameValue.GameData.gameValue_eq_syncValue}
+\leanok
+There is a computable map $\machine\mapsto g_\machine$ from Turing machines to game descriptions such that the following holds.
+If $\machine$ halts on the empty input, then $\omqs(\game_{g_\machine})=\omq(\game_{g_\machine})=1$. Otherwise $\omq(\game_{g_\machine})\leq\tfrac12$. The proof uses the gap-preserving compression theorem of~\cite[Theorem 12.1]{JNVWY20}.
+\end{theorem}
+\inmipre
+On halting, \cite[Theorem 12.6]{JNVWY20} gives a perfect finite-dimensional strategy that is projective, consistent and commuting, and \lib{MIPRE} deduces $\omqs=\omq=1$ from it.

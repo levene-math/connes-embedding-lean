@@ -1,0 +1,5 @@
+/* The close button of the pop-up boxes uses an external SVG sprite, which browsers do not load
+   from a local file. Show a text cross instead. */
+button.closebtn svg { display: none; }
+button.closebtn::after { content: "\00d7"; font-size: 1.6em; line-height: 1; }
+button.closebtn { cursor: pointer; }

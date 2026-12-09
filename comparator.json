@@ -1,0 +1,15 @@
+{
+  "challenge_module": "NonmatricialTrace.Challenge",
+  "solution_module": "NonmatricialTrace.Solution",
+  "theorem_names": [
+    "NonmatricialTrace.Challenge.not_all_matricial"
+  ],
+  "definition_names": [
+    "NonmatricialTrace.Challenge.ntr",
+    "NonmatricialTrace.Challenge.Letter",
+    "NonmatricialTrace.Challenge.wordEval",
+    "NonmatricialTrace.Challenge.IsMatricial"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

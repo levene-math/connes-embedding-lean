@@ -1,0 +1,21 @@
+# Allowlist for JunkLint (junk-value lint: division by zero, sqrt, iSup, choice, ...), one line per
+# declaration and operation: `declaration | operation | reason`. Statements and definitions only.
+# Run JunkLint with the module NonmatricialTrace.Solution imported, with -n NonmatricialTrace,UnivCStar
+# and with -t NonmatricialTrace.Challenge.not_all_matricial, so that every entry below is used.
+NonmatricialTrace.Challenge.ntr | inv[ℂ] | normalised trace 1/d on M_d(ℂ). IsMatricial assumes 0 < d i, so ntr is never applied at d = 0
+NonmatricialTrace.KPS.ntrFin | inv[ℂ] | normalised trace 1/d. At d = 0 the trace is an empty sum, so the value is 0 whatever 0⁻¹ is. Statements that need d ≥ 1 assume NeZero d
+NonmatricialTrace.KPS.hs2_diagonal_range_aux | inv[ℝ] | 1/d. The identity holds for every d, since at d = 0 both sides are empty sums equal to 0
+NonmatricialTrace.KPS.hs2_eq | inv[ℝ] | 1/d. The identity holds for every d, since at d = 0 both sides are empty sums equal to 0
+NonmatricialTrace.KPS.maxEnt | Real.sqrt | square root of a cast natural number, so its argument is nonnegative
+NonmatricialTrace.KPS.maxEnt | inv[ℂ] | (√d)⁻¹ is evaluated only on Fin d × Fin d, which is empty at d = 0. The lemmas that need d ≥ 1 assume NeZero d
+NonmatricialTrace.KPS.n2 | Real.sqrt | square root of hs2 x, which is nonnegative (hs2_nonneg)
+NonmatricialTrace.KPS.ntr_self_mul_le_sqrt | Real.sqrt | square root of δ, with hypothesis 0 ≤ δ
+NonmatricialTrace.KPS.ntr_self_one_sub_le | Real.sqrt | square root of δ, with hypothesis 0 ≤ δ
+NonmatricialTrace.Tracial.TracialUpperRE | div[ℝ] | p / q. At q = 0 the predicate reads commValue < 0, which is false since commValue is nonnegative
+NonmatricialTrace.Tracial.Tsirelson.checkTracialUpper_complete | div[ℝ] | at q = 0 the hypothesis reads commValue < 0, which commValue_nonneg refutes in the proof
+NonmatricialTrace.Tracial.Tsirelson.checkTracialUpper_iff | div[ℝ] | at q = 0 both sides are false, since CheckTracialUpper requires 0 < q and commValue is nonnegative
+NonmatricialTrace.Tracial.Tsirelson.syncRelIdxOf | Classical.choose | a valid index decoding to the given relation. Used only through validSyncRel_syncRelIdxOf and interpSync_syncRelPoly_syncRelIdxOf
+NonmatricialTrace.Tracial.Tsirelson.tracialConeValue | iSup[ℝ] | the family is bounded by 1 (bddAbove_range_tracialConeState). On an empty index the value 0 still equals commValue (tracialConeValue_eq_commValue)
+NonmatricialTrace.pvmUniversal | Classical.choose | the lift from the universal property. It is unique (pvm_exists_unique_lift), so the choice is determined
+UnivCStar.univEnv | Classical.choice | a chosen enveloping C*-algebra of univSeminorm, unique up to isomorphism. Only its fields i, dense and norm_eq are used
+UnivCStar.univSeminorm | iSup[ℝ] | supremum of the norms ‖evalAlg r.y a‖, bounded under GeneratorsBounded R (univSeminorm_bddAbove), which every use assumes. On an empty index 0 is the intended value

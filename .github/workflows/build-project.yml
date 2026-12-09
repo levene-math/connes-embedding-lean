@@ -1,0 +1,76 @@
+name: Build project
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  # Twice a week, so that the build cache is used before GitHub deletes it after 7 idle days.
+  schedule:
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build_project:
+    runs-on: ubuntu-latest
+    name: Build project
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Mathlib, MIPRE (MIPRE and MIPStarRE, about 1,900 modules) and this project together do not
+      # fit comfortably in the default free space of a runner.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force || true
+          df -h /
+
+      # Checks the blueprint graph colours and writes `blueprint/lean_decls` for `checkdecls`.
+      - name: Blueprint graph colours
+        run: |
+          python3 -m venv "$RUNNER_TEMP/leanblueprint"
+          "$RUNNER_TEMP/leanblueprint/bin/pip" install --quiet leanblueprint
+          "$RUNNER_TEMP/leanblueprint/bin/python" scripts/blueprint-colours.py --check \
+            --lean-decls blueprint/lean_decls
+
+      - name: Install Lean and get the Mathlib cache
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+
+      # The compiled MIPRE dependency (MIPRE and MIPStarRE, about 1,900 modules) is cached with the project build.
+      - name: Cache build artifacts
+        uses: actions/cache@v6
+        with:
+          path: |
+            .lake/build
+            .lake/packages/MIPRE/.lake/build
+            .lake/packages/MIPStarRE/.lake/build
+          key: LakeBuild-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            LakeBuild-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+            LakeBuild-${{ runner.os }}-
+            LakeBuild-
+
+      # `NonmatricialTrace` is the library, with the sorry and axiom guards of
+      # `NonmatricialTrace/Axioms.lean`. The other two are the Palomar pair.
+      - name: Build project
+        run: ~/.elan/bin/lake build NonmatricialTrace NonmatricialTraceChallenge NonmatricialTraceSolution
+
+      # Every `\lean{}` name of the blueprint is a declaration of the built libraries.
+      - name: Blueprint declarations exist in the built library
+        run: ~/.elan/bin/lake exe checkdecls blueprint/lean_decls

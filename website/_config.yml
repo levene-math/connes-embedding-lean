@@ -1,0 +1,7 @@
+title: NonmatricialTrace
+description: A Lean 4 formalization of a tracial state with non-matricial moments
+theme: minima
+markdown: kramdown
+# Required by the github-pages gem's metadata plugin (docgen-action builds
+# this site with bundler rather than the hosted Pages builder).
+repository: levene-math/connes-embedding-lean

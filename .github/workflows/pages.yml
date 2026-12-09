@@ -1,0 +1,99 @@
+name: Blueprint and pages
+
+# Builds the blueprint (pdf and web) and the Jekyll site without Lean, in about 5 minutes. The
+# Lean build and the check of the cited declarations are in build-project.yml.
+# On a push to main, or by hand from the Actions tab, the site is deployed to GitHub Pages when
+# the repository variable DEPLOY_PAGES is "true" and Pages is enabled with source "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# One Pages deployment at a time. Runs queue rather than cancel.
+concurrency:
+  group: github-pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+# pages: read because jekyll-github-metadata queries the Pages API while building the site.
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build blueprint and site
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Index cited declarations
+        run: python3 scripts/decl-index.py
+
+      - name: Write the commit date
+        run: sh scripts/commitdate.sh
+
+      # Same steps as leanprover-community/docgen-action uses for the blueprint.
+      - name: Build blueprint (pdf and web)
+        uses: xu-cheng/texlive-action@f886de8159e5952a131848a5fa9c3196a2132b5d # v2
+        with:
+          docker_image: ghcr.io/xu-cheng/texlive-full:20250401
+          run: |
+            apk update
+            apk add --update make py3-pip git pkgconfig graphviz graphviz-dev gcc musl-dev
+            git config --global --add safe.directory $GITHUB_WORKSPACE
+            git config --global --add safe.directory `pwd`
+            python3 -m venv env
+            source env/bin/activate
+            pip install --upgrade pip requests wheel
+            pip install pygraphviz --config-settings="--global-option=build_ext" --config-settings="--global-option=-L/usr/lib/graphviz/" --config-settings="--global-option=-R/usr/lib/graphviz/"
+            pip install leanblueprint
+            leanblueprint pdf
+            mkdir -p website
+            cp blueprint/print/print.pdf website/blueprint.pdf
+            leanblueprint web
+            cp -r blueprint/web website/blueprint
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: website
+
+      - name: Disable frozen Bundler mode
+        working-directory: website
+        run: bundle config set frozen false
+
+      - name: Build website using Jekyll
+        working-directory: website
+        env:
+          JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+        run: JEKYLL_ENV=production bundle exec jekyll build
+
+      - name: Upload website
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: website/_site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && vars.DEPLOY_PAGES == 'true'
+    runs-on: ubuntu-latest
+    name: Deploy to GitHub Pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

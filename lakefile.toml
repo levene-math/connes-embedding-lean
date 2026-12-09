@@ -1,0 +1,46 @@
+name = "NonmatricialTrace"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["NonmatricialTrace"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+# MIPRE (Vidick et al.) is a pinned dependency that shares the Mathlib pin. It is not modified and
+# nothing is added to the `MIPRE` namespace.
+# Pinned by full commit SHA.
+[[require]]
+name = "MIPRE"
+git = "https://github.com/vidick/MIPRE-formalization"
+rev = "5926bdff5db621f44682a101007ef2fe3ae8d970"
+
+# Universal C*-algebras on generators and relations (see README).
+[[lean_lib]]
+name = "UnivCStar"
+
+[[lean_lib]]
+name = "NonmatricialTrace"
+
+# The Palomar pair (comparator.json): the Mathlib-only statement and its proof.
+[[lean_lib]]
+name = "NonmatricialTraceChallenge"
+roots = ["NonmatricialTrace.Challenge"]
+
+[[lean_lib]]
+name = "NonmatricialTraceSolution"
+roots = ["NonmatricialTrace.Solution"]
+
+# The blueprint's declaration checker, `lake exe checkdecls blueprint/lean_decls`
+# (scripts/CheckBlueprintDecls.lean). The project's own executable, because the Challenge and
+# Solution roots declare the same names and cannot be imported together, and because the
+# MIPRE dependency ships a `checkdecls` of its own that `lake exe` would otherwise find first.
+[[lean_exe]]
+name = "checkdecls"
+root = "CheckBlueprintDecls"
+srcDir = "scripts"

@@ -1,0 +1,30 @@
+% Printable version of the blueprint (compiled by latexmk via `leanblueprint pdf`).
+\documentclass[a4paper]{article}
+
+\usepackage[a4paper,margin=1.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{expl3}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,60,140}
+\definecolor{citegreen}{RGB}{20,100,60}
+\definecolor{urlplum}{RGB}{110,30,100}
+\usepackage[unicode,colorlinks=true,linkcolor=linkblue,urlcolor=urlplum,citecolor=citegreen]{hyperref}
+\usepackage[capitalize]{cleveref}
+
+\input{macros/common}
+\input{macros/print}
+\setlength{\emergencystretch}{3em}
+
+\title{\texttt{NonmatricialTrace}: a Lean blueprint}
+\author{Rupert Levene}
+\date{}
+
+\begin{document}
+\maketitle
+% The email, date and commit as unnumbered footnotes on the first page, as amsart does.
+{\renewcommand{\thefootnote}{}\footnotetext{\emph{Email}: \href{mailto:rupert.levene@ucd.ie}{\texttt{rupert.levene@ucd.ie}}.}\footnotetext{\emph{Date}: \IfFileExists{commitdate.tex}{\input{commitdate.tex}\unskip}{no commit information}.}}
+\input{content}
+\end{document}

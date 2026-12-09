@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a Lean declaration</title>
+<style>body{font-family:sans-serif;max-width:40em;margin:3em auto;padding:0 1em;line-height:1.5}code{font-size:.95em}</style>
+</head>
+<body>
+<h1>Find a Lean declaration</h1>
+<p id="msg">Looking up the declaration.</p>
+<script>
+(function () {
+  var name = decodeURIComponent((location.hash.match(/^#doc\/(.+)$/) || [])[1] || "");
+  var msg = document.getElementById("msg");
+  var repo = "https://github.com/levene-math/connes-embedding-lean";
+  var mipre = "https://github.com/vidick/MIPRE-formalization";
+  if (!name) { msg.textContent = "No declaration given."; return; }
+  fetch("decls.json").then(function (r) { return r.json(); }).then(function (idx) {
+    var hit = idx[name];
+    var url, where;
+    if (hit) {
+      url = repo + "/blob/main/" + hit.path + "#L" + hit.line;
+      where = "this repository";
+    } else {
+      url = mipre + "/search?q=" + encodeURIComponent(name.split(".").pop());
+      where = "the MIPRE repository, searched by name";
+    }
+    msg.innerHTML = "<code></code> is in " + where + ". Opening <a></a>.";
+    msg.querySelector("code").textContent = name;
+    var a = msg.querySelector("a"); a.href = url; a.textContent = url;
+    location.replace(url);
+  }).catch(function () { msg.textContent = "The declaration index could not be loaded."; });
+})();
+</script>
+</body>
+</html>

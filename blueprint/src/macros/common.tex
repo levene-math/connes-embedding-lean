@@ -1,0 +1,48 @@
+% Shared macros for the NonmatricialTrace blueprint.
+% Deliberately minimal: add macros only when a statement in the blueprint needs them.
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Sets and fields
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\mA}{\ensuremath{A}}
+\newcommand{\mX}{\ensuremath{X}}
+\newcommand{\mY}{\ensuremath{Y}}
+\newcommand{\mB}{\ensuremath{B}}
+
+% Complexity classes
+\newcommand{\MIPstar}{\mathrm{MIP}^*}
+\newcommand{\RE}{\mathrm{RE}}
+
+% Games, strategies, values
+\newcommand{\game}{G}
+\newcommand{\strategy}{\mathscr{S}}
+\newcommand{\alg}{\ensuremath{\mathscr{A}}} % C*-algebra of a commuting strategy
+\newcommand{\omq}{\omega_{q}}
+\newcommand{\omqs}{\omega_{q}^{s}}
+\newcommand{\omqc}{\omega_{qc}}
+\newcommand{\omqcs}{\omega_{qc}^{s}}
+
+% Quantum
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\mH}{\mathcal{H}}
+\newcommand{\Id}{\ensuremath{I}}
+\newcommand{\ot}{\otimes}
+
+\newcommand{\machine}{\mathcal{M}}
+
+
+% Names of libraries and software
+\newcommand{\lib}[1]{\textsf{#1}}
+\newcommand{\leanlabel}{\textsf{L$\boldsymbol{\exists\forall}$N}}

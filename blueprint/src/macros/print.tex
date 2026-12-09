@@ -1,0 +1,64 @@
+% Macros used only in the print version of the blueprint.
+
+% No-op shims for blueprint web annotations.
+% Print the main Lean declaration of each node as a small line under its statement.
+\usepackage{etoolbox}
+\usepackage{seqsplit}
+\newif\ifleanlines
+\leanlinestrue
+\newcommand{\leanlinesoff}{\leanlinesfalse}
+\newcommand{\leanlineson}{\leanlinestrue}
+\gdef\leanpending{}
+\begingroup\catcode`\#=12 \gdef\leanhash{#}\endgroup
+\def\leanfirst#1,#2\relax{\gdef\leanpending{#1}}
+\newcommand{\lean}[1]{\leanfirst#1,\relax}
+\newcommand{\printleanline}{%
+  \ifx\leanpending\empty\else
+    \ifleanlines
+      \edef\leanname{\detokenize\expandafter{\leanpending}}%
+      \par\nopagebreak\smallskip\noindent{\footnotesize\textcolor{black!60}{Lean:\ \href{https://levene-math.github.io/connes-embedding-lean/find/\leanhash doc/\leanname}{\texttt{\leanbreak{\leanname}}}}}%
+    \fi
+  \fi
+  \gdef\leanpending{}}
+\AtEndEnvironment{definition}{\printleanline}
+\AtEndEnvironment{theorem}{\printleanline}
+\AtEndEnvironment{lemma}{\printleanline}
+\AtEndEnvironment{corollary}{\printleanline}
+\AtEndEnvironment{proposition}{\printleanline}
+\newcommand{\discussion}[1]{}
+\newcommand{\leanok}{}
+\newcommand{\mathlibok}{}
+\newcommand{\notready}{\textbf{[Not ready]}}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\uses}{m}
+ {\clist_map_inline:nn{#1}{$\vphantom{\ref{##1}}$}%
+ \ignorespaces}
+\NewDocumentCommand{\proves}{m}
+ {\clist_map_inline:nn{#1}{$\vphantom{\ref{##1}}$}%
+ \ignorespaces}
+\ExplSyntaxOff
+
+
+
+% Proof stub for imported results: the proof is in MIPRE, only the Lean-status mark is needed.
+\newcommand{\inmipre}{}
+
+% Links to Lean declarations and files in the repository, through the site's find page.
+\newcommand{\leandecl}[1]{{\edef\leanname{\detokenize{#1}}\href{https://levene-math.github.io/connes-embedding-lean/find/\leanhash doc/\leanname}{\texttt{\leanbreak{\leanname}}}}}
+\newcommand{\leanfile}[1]{{\edef\leanname{\detokenize{#1}}\href{https://github.com/levene-math/connes-embedding-lean/blob/main/\leanname}{\texttt{\leanbreak{\leanname}}}}}
+\newcommand{\leandir}[1]{{\edef\leanname{\detokenize{#1}}\href{https://github.com/levene-math/connes-embedding-lean/tree/main/\leanname}{\texttt{\leanname}}}}
+\newcommand{\leannsfile}[2]{{\edef\leanname{\detokenize{#2}}\href{https://github.com/levene-math/connes-embedding-lean/blob/main/\leanname}{\leanbreak{#1}}}}
+\newcommand{\leannsdir}[2]{{\edef\leanname{\detokenize{#2}}\href{https://github.com/levene-math/connes-embedding-lean/tree/main/\leanname}{\leanbreak{#1}}}}
+
+% Typeset a name in monospace with line breaks at slashes, dots and underscores.
+\NewDocumentCommand{\leanbreak}{m}{{\urlstyle{tt}\def\UrlBreaks{\do\/\do\.\do\_}\edef\leanbrk{\detokenize\expandafter{#1}}\expandafter\nolinkurl\expandafter{\leanbrk}}}
+\newcommand{\mipfile}[1]{{\edef\leanname{\detokenize{#1}}\href{https://github.com/vidick/MIPRE-formalization/blob/5926bdff5db621f44682a101007ef2fe3ae8d970/\leanname}{\leanbreak{\leanname}}}}
+% Link to the file given first, shown as the second argument.
+\newcommand{\leanfilex}[2]{{\edef\leanname{\detokenize{#1}}\href{https://github.com/levene-math/connes-embedding-lean/blob/main/\leanname}{\leanbreak{#2}}}}
+\newcommand{\mipfilex}[2]{{\edef\leanname{\detokenize{#1}}\href{https://github.com/vidick/MIPRE-formalization/blob/5926bdff5db621f44682a101007ef2fe3ae8d970/\leanname}{\leanbreak{#2}}}}
+\DeclareRobustCommand{\mipdir}[1]{\href{https://github.com/vidick/MIPRE-formalization/tree/5926bdff5db621f44682a101007ef2fe3ae8d970/#1}{\texttt{#1}}}
+\DeclareRobustCommand{\leandirx}[1]{\href{https://github.com/levene-math/connes-embedding-lean/tree/main/#1}{\texttt{#1}}}
+
+% Text for the pdf only.
+\newcommand{\printonly}[1]{#1}

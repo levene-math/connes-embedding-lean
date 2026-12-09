@@ -1,0 +1,115 @@
+\leanlineson
+\section{Results from the literature}
+\label{sec:literature}
+
+This section formalises results of Paulsen, Severini, Stahlke, Todorov and Winter~\cite{PSSTW16} and of Kim, Paulsen and
+Schafhauser~\cite{KPS18}, with spectral rounding as in Frei~\cite{Frei22}. The Lean declarations are in the namespaces \leannsdir{NonmatricialTrace.PSSTW}{NonmatricialTrace/PSSTW} and
+\leannsdir{NonmatricialTrace.KPS}{NonmatricialTrace/KPS}. Statements and proofs differ from the sources as noted.
+
+\subsection{Traces on a universal algebra}
+
+\begin{definition}[Universal algebra of projective measurements]
+\label{def:universal-pvm}
+\uses{def:strategies}
+\lean{NonmatricialTrace.PSSTW.UniversalPVM, NonmatricialTrace.PSSTW.TracialState.comap}
+\leanok
+A unital C*-algebra $U$ with a projective measurement $(e_{xa})_{a\in A}$ for each $x\in X$ is \emph{universal} if every projective measurement $(E_{xa})$
+in a unital C*-algebra $B$ is the image of $(e_{xa})$ under a unital $*$-homomorphism $U\to B$.
+\end{definition}
+
+\begin{lemma}[Traces on the universal algebra give correlations in $C_{qc}$, {\cite[Corollary 5.6]{PSSTW16}}]
+\label{lem:universal-trace-cqc}
+\uses{def:universal-pvm,def:strategies}
+\lean{NonmatricialTrace.PSSTW.UniversalPVM.correlation_mem_Cqc,
+  NonmatricialTrace.PSSTW.UniversalPVM.exists_pullback_trace}
+\leanok
+For every tracial state $\tau'$ on a universal algebra $U$, the correlation $\tau'(e_{xa}e_{yb})$ lies in $C_{qc}$. Conversely a tracial strategy
+$(\alg,\tau,E)$ gives a tracial state $\tau'$ on $U$ with $\tau'(e_{xa}e_{yb})=\tau(E_{xa}E_{yb})$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:tracial-le-co}
+\leanok
+The algebra $U$ with $\tau'$ and $(e_{xa})$ is a tracial strategy, and its GNS strategy has the same correlation
+(Lemma~\ref{lem:tracial-le-co}). For the converse pull $\tau$ back along the homomorphism $U\to\alg$ that sends $e_{xa}$ to $E_{xa}$. The pullback of a tracial state along a unital $*$-homomorphism is a tracial state.
+\end{proof}
+
+\subsection{Approximately matricial traces}
+
+For $u\in M_d(\C)$ write $\|u\|_2^2=\operatorname{tr}_d(u^*u)$. This norm satisfies the triangle
+inequality and Cauchy--Schwarz $|\operatorname{tr}_d(u^*v)|\leq\|u\|_2\|v\|_2$, it is unitarily invariant,
+and $\|vu\|_2\leq\|u\|_2$ and $\|uv\|_2\leq\|u\|_2$ whenever $\|v\|\leq1$, for instance for a positive contraction or a projection $v$.
+
+\begin{definition}[Approximately matricial trace]
+\label{def:approx-matricial}
+\uses{def:universal-pvm}
+\lean{NonmatricialTrace.KPS.ApproxMatricial, NonmatricialTrace.KPS.ntrFin, NonmatricialTrace.KPS.hs2}
+\leanok
+A tracial state $\tau$ on $U$ is \emph{approximately matricial} when for all
+$\varepsilon,\delta>0$ there are $d\geq 1$ and positive contractions $a_{xi}\in M_d(\C)$ with
+$\|(a_{xi})^2-a_{xi}\|_2^2\leq\delta$ and $\|\sum_i a_{xi}-1\|_2^2\leq\delta$ for all $x$, and
+$|\tau(e_{xi}e_{yj})-\operatorname{tr}_d(a_{xi}a_{yj})|\leq\varepsilon$ for all $x,y,i,j$. Compare the matrix approximation of amenable traces in \cite[Theorem III.2]{KPS18}.
+\end{definition}
+
+\begin{lemma}[Spectral rounding, {\cite[Lemma 3.3]{Frei22}}, improving the constant $2\sqrt2$ of {\cite[Lemma III.4]{KPS18}}]
+\label{lem:spectral-rounding}
+\lean{NonmatricialTrace.KPS.spectral_rounding, NonmatricialTrace.KPS.spectral_rounding_range, NonmatricialTrace.KPS.hs2_diagonal_range_aux,
+  NonmatricialTrace.KPS.hs2_conj_unitary_range_aux}
+\leanok
+Let $a\in M_d(\C)$ be a positive contraction. There is a projection $p$ commuting with $a$ such that
+$\|a-p\|_2\leq 2\|a^2-a\|_2$. Moreover $p=ag$ for some matrix $g$, so $ca=0$ implies $cp=0$
+for every matrix $c$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Diagonalise $a$ with eigenvalues $t_l\in[0,1]$ and let
+$p$ be the spectral projection onto $[1/2,1]$, with $g$ the inverse of $a$ on that range and $0$ elsewhere. The scalar inequality
+$(t-r)^2\leq4(t^2-t)^2$ for $r=1_{[1/2,1]}(t)$ holds because $4t^2\geq1$ when $t\geq1/2$ and $4(1-t)^2>1$ when $t<1/2$. The constant $2$ is optimal, as $a=\tfrac121$ shows, since $\|a-p\|_2\geq\tfrac12=2\|a^2-a\|_2$ for every projection $p$.
+\end{proof}
+
+\begin{theorem}[Deformation of an approximate projective measurement, {\cite[Lemma III.5]{KPS18}}]
+\label{thm:pvm-deformation}
+\uses{lem:spectral-rounding}
+\lean{NonmatricialTrace.KPS.pvm_deformation, NonmatricialTrace.KPS.pvm_deformation_kps, NonmatricialTrace.KPS.approx_orthogonal_of_sum,
+  NonmatricialTrace.KPS.kps_orth_step1, NonmatricialTrace.KPS.kps_add_step, NonmatricialTrace.KPS.orth_complement, NonmatricialTrace.KPS.hs2}
+\leanok
+For every $\varepsilon>0$ and every $k\geq1$ there is $\delta>0$, depending only on
+$\varepsilon$ and $k$, such that for every $d\geq1$ and positive contractions $a_1,\dots,a_k\in M_d(\C)$ with
+$\|a_i^2-a_i\|_2^2\leq\delta$ and $\|\sum_ia_i-1\|_2^2\leq\delta$, there is a projective
+measurement $(E_i)$ in $M_d(\C)$ with $\|E_i-a_i\|_2^2\leq\varepsilon$ for all $i$.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:spectral-rounding}
+\leanok
+The proof follows \cite[Lemma III.5]{KPS18}. There near orthogonality of the $a_i$ is a hypothesis, whereas here it follows from
+the sum and idempotence conditions by positivity of the $\operatorname{tr}_d(a_ia_j)$ and Cauchy--Schwarz. The norms are squared and the constants are our own. Induction on $m<k$ then replaces the first $m$ contractions one at a time by
+orthogonal projections. Given orthogonal projections $q_1,\dots,q_m$ close to $a_1,\dots,a_m$, one compresses $a_{m+1}$ to the
+complement of $q_1,\dots,q_m$ and rounds the compression by Lemma~\ref{lem:spectral-rounding}. The compression is a positive
+contraction close to $a_{m+1}$ because $\|q_ia_{m+1}\|_2$ is small. The last projection is $1-\sum_{i<k}q_i$, at a cost bounded by the sum defect.
+\end{proof}
+
+\begin{theorem}[Approximately matricial traces give $C_{qa}$, {\cite[Theorem III.6]{KPS18}}]
+\label{thm:approx-matricial-cqa}
+\uses{def:approx-matricial,thm:pvm-deformation,def:strategies,def:universal-pvm}
+\lean{NonmatricialTrace.KPS.correlation_mem_Cqa_of_approxMatricial, NonmatricialTrace.KPS.ntr_mul_sub_le, NonmatricialTrace.KPS.ntr_correlation_mem_Cq}
+\leanok
+If $\tau$ is an approximately matricial tracial state on $U$, then the correlation
+$p(i,j|x,y)=\tau(e_{xi}e_{yj})$ lies in $C_{qa}$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+This is the part of the proof of $(3)\Rightarrow(2)$ in \cite[Theorem III.6]{KPS18} that follows its use of Theorem III.2, in sequence form. Let $\eta>0$ and $s=\min(1,\eta/8)$. Apply the
+definition with $\varepsilon=\eta/2$ and the $\delta$ of Theorem~\ref{thm:pvm-deformation} for $s^2$. This gives positive
+contractions $(a_{xi})$ and projective measurements $(E_{xi})_i$ in $M_d(\C)$ with $\|E_{xi}-a_{xi}\|_2\leq s$. Writing
+$E_{xi}E_{yj}-a_{xi}a_{yj}=(E_{xi}-a_{xi})E_{yj}+E_{xi}(E_{yj}-a_{yj})-(E_{xi}-a_{xi})(E_{yj}-a_{yj})$ and using Cauchy--Schwarz gives
+$|\operatorname{tr}_d(E_{xi}E_{yj})-\operatorname{tr}_d(a_{xi}a_{yj})|\leq2s+s^2\leq3\eta/8$, so
+$|\tau(e_{xi}e_{yj})-\operatorname{tr}_d(E_{xi}E_{yj})|<\eta$.
+The correlation of a projective measurement $(E_{xi})$ in $M_d(\C)$ lies in $C_q$. Indeed Alice measures
+$E_{xi}\otimes1$ and Bob measures $1\otimes(E_{yj})^T$ on the maximally entangled state
+$d^{-1/2}\sum_k\xi_k\otimes\xi_k$, which gives $d^{-1}\operatorname{Tr}(E_{xi}E_{yj})$. As $\eta$ is arbitrary, the
+correlation of $\tau$ lies in the closure $C_{qa}$.
+\end{proof}
+
