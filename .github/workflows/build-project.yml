@@ -67,9 +67,9 @@ jobs:
             LakeBuild-
 
       # `NonmatricialTrace` is the library, with the sorry and axiom guards of
-      # `NonmatricialTrace/Axioms.lean`. The other two are the Palomar pair.
+      # `NonmatricialTrace/Axioms.lean`. The other four are the two Palomar pairs.
       - name: Build project
-        run: ~/.elan/bin/lake build NonmatricialTrace NonmatricialTraceChallenge NonmatricialTraceSolution
+        run: ~/.elan/bin/lake build NonmatricialTrace NonmatricialTraceChallenge NonmatricialTraceSolution NonmatricialTraceConnesChallenge NonmatricialTraceConnesSolution
 
       # Every `\lean{}` name of the blueprint is a declaration of the built libraries.
       - name: Blueprint declarations exist in the built library

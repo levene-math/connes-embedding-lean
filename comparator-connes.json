@@ -1,0 +1,42 @@
+{
+  "challenge_module": "NonmatricialTrace.ConnesChallenge",
+  "solution_module": "NonmatricialTrace.ConnesSolution",
+  "theorem_names": [
+    "NonmatricialTrace.ConnesChallenge.exists_II1_factor_not_embeddable"
+  ],
+  "definition_names": [
+    "NonmatricialTrace.ConnesChallenge.ntr",
+    "NonmatricialTrace.ConnesChallenge.Mat",
+    "NonmatricialTrace.ConnesChallenge.splitEquiv",
+    "NonmatricialTrace.ConnesChallenge.step",
+    "NonmatricialTrace.ConnesChallenge.UHF0",
+    "NonmatricialTrace.ConnesChallenge.UHF0.tr",
+    "NonmatricialTrace.ConnesChallenge.stepHom",
+    "NonmatricialTrace.ConnesChallenge.L2",
+    "NonmatricialTrace.ConnesChallenge.L2.instAddCommGroup",
+    "NonmatricialTrace.ConnesChallenge.L2.instModuleComplex",
+    "NonmatricialTrace.ConnesChallenge.L2.toL2",
+    "NonmatricialTrace.ConnesChallenge.L2.ofL2",
+    "NonmatricialTrace.ConnesChallenge.L2.core",
+    "NonmatricialTrace.ConnesChallenge.L2.instSeminormedAddCommGroup",
+    "NonmatricialTrace.ConnesChallenge.L2.instInnerProductSpaceComplex",
+    "NonmatricialTrace.ConnesChallenge.L2.bound",
+    "NonmatricialTrace.ConnesChallenge.L2.leftMul",
+    "NonmatricialTrace.ConnesChallenge.HR",
+    "NonmatricialTrace.ConnesChallenge.rep",
+    "NonmatricialTrace.ConnesChallenge.bicommutant",
+    "NonmatricialTrace.ConnesChallenge.R",
+    "NonmatricialTrace.ConnesChallenge.Ω",
+    "NonmatricialTrace.ConnesChallenge.τR",
+    "NonmatricialTrace.ConnesChallenge.L2.rightMul",
+    "NonmatricialTrace.ConnesChallenge.ρ",
+    "NonmatricialTrace.ConnesChallenge.norm2",
+    "NonmatricialTrace.ConnesChallenge.Ell",
+    "NonmatricialTrace.ConnesChallenge.nullIdeal",
+    "NonmatricialTrace.ConnesChallenge.Rω",
+    "NonmatricialTrace.ConnesChallenge.instStarRω",
+    "NonmatricialTrace.ConnesChallenge.TracialEmbedding"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

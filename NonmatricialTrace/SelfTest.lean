@@ -6,6 +6,7 @@ Authors: Rupert Levene
 module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import NonmatricialTrace.Solution
+public import NonmatricialTrace.SanityChallenge
 
 @[expose] public section
 

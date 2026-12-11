@@ -4,9 +4,11 @@
 The proof depends on the library \lib{MIPRE}~\cite{MIPRE} of Vidick, which formalises the theorem $\MIPstar=\RE$ of
 Ji, Natarajan, Vidick, Wright and Yuen~\cite{JNVWY20}. This section compares our proof with \lib{MIPRE} and lists the \lib{MIPRE} results used.
 
+For the upstream \lib{MIPRE} machinery, the authoritative source is its \href{https://github.com/vidick/MIPRE-formalization/blob/5926bdff5db621f44682a101007ef2fe3ae8d970/blueprint/src/content/08_downstream.tex}{downstream-results chapter} at the pinned commit of~\cite{MIPRE}. Its relevant source labels are \texttt{sec:ds-positivstellensatz}, \texttt{lem:cone-state-gns}, \texttt{lem:cqc-compact}, \texttt{thm:nc-positivstellensatz}, \texttt{lem:sos-certificates}, \texttt{lem:valco-upper-re} and \texttt{thm:separation}. These results supply the commuting-operator cone and GNS construction, compactness, Riesz separation and the Positivstellensatz, exact Gaussian-integer certificates, the coded upper semidecider and Kleene fixed-point separation. This architecture is used and adapted here at that pinned commit. The adaptations and additions made here are distinguished below.
+
 \subsection{How the proof compares with \texorpdfstring{\lib{MIPRE}}{MIPRE}}
 
-Each item is a step of the proof, in order, followed by the results of this blueprint that it refers to. \emph{Used} means that our Lean files apply \lib{MIPRE} declarations unchanged.
+Each item in the numbered list below is a step of the proof, in order, followed by the results of this blueprint that it refers to. \emph{Used} means that our Lean files apply \lib{MIPRE} declarations unchanged.
 \emph{Adapted} means that our Lean files have their own statements and proofs, which follow a \lib{MIPRE} proof about the
 commuting-operator value. \emph{Not in MIPRE} means that the pinned commit has no counterpart, which says nothing about
 the literature. \emph{Literature} means that the argument is taken from the cited paper. Our own declarations are in the namespace \texttt{NonmatricialTrace} and its subnamespaces, among them \leannsdir{NonmatricialTrace.Tracial}{NonmatricialTrace/Tracial}, \leannsdir{NonmatricialTrace.PSSTW}{NonmatricialTrace/PSSTW} and
@@ -20,8 +22,8 @@ $\omqs\leq\omqcs\leq\omqc\leq1$ and the quantum value $\omq$ (Definition~\ref{de
 
 \item \textbf{The cone, its Archimedean property and separation.} \emph{Used and adapted.} \lib{MIPRE} has the cone of the bipartite
 POVM measurement algebra, its Archimedean property, a separation lemma and cone states. We use these, and adapt the algebra and
-the cone. Our algebra has one measurement family, and it is \lib{MIPRE}'s algebra with Bob's question and answer sets empty and added PVM orthogonality
-relations. Our \emph{tracial cone} (Definition~\ref{def:tracial-cone}) adds commutators, linearly and not as an ideal. It is not in \lib{MIPRE}. See Definition~\ref{def:measurement-algebra} and Lemma~\ref{lem:separation}.
+the cone. Our algebra has one measurement family, and it is \lib{MIPRE}'s algebra with Bob's question and answer sets empty and added elements that
+express PVM orthogonality. Our \emph{tracial cone} (Definition~\ref{def:tracial-cone}) adds commutators, linearly and not as an ideal. It is not in \lib{MIPRE}. See Definition~\ref{def:measurement-algebra} and Lemma~\ref{lem:separation}.
 
 \item \textbf{The Positivstellensatz.} \emph{Adapted} from \leandecl{MIPRE.Tsirelson.sub_gamePoly_mem_cone_of_lt}.
 The hypothesis is that every tracial-cone state has value below $r$ (Lemma~\ref{lem:tracial-positivstellensatz}).
@@ -33,15 +35,15 @@ A certificate has one more summand, a linear combination, with Gaussian-integer 
 
 \item \textbf{The coded check and recursive enumerability.} \emph{Used and adapted.} We use \lib{MIPRE}'s coded polynomials, its
 Gaussian-integer arithmetic, its coded dominance test and its lemma on recursive enumerability. We rebuild on the same plan the
-relation index, the certificate type, the validity test, the decoding and the check, with soundness and completeness.
+index of the generators of the ideal, the certificate type, the validity test, the decoding and the check, with soundness and completeness.
 The result is that $\{(g,p,q):\omqcs(\game_g)<p/q\}$ is recursively enumerable, which corresponds to \leandecl{MIPRE.commutingUpperRE}. See Definition~\ref{def:codes} and Theorem~\ref{thm:separation-tracial}.
 
 \item \textbf{From tracial-cone states to tracial strategies.} \emph{Used, adapted and not in \lib{MIPRE}.} We use the commuting-operator strategy
 that \lib{MIPRE} attaches to a cone state by the GNS construction. The GNS algebra with its trace, the resulting tracial strategy, the
-equality of the tracial-cone value with $\omqcs$ and the attainment of the supremum are not in \lib{MIPRE}, which goes only from a tracial strategy to a commuting-operator strategy (Lemma~\ref{lem:tracial-le-co}). The equality says that the supremum of the payoff over tracial-cone states is the tracial value $\omqcs$, and the attainment says that some tracial-cone state reaches it. Both are due to Dykema and Paulsen~\cite[Proposition 4.2]{DykemaPaulsen16}, who prove them for tracial states of a universal algebra. \lib{MIPRE}'s commuting-repetition code has an analogous argument that the vector state is tracial on the closure of a GNS representation. Compactness of the space of tracial-cone states is adapted from \lib{MIPRE}'s state space. See Lemma~\ref{lem:tracial-cone-value-eq-comm} and Corollary~\ref{cor:sync-witness}.
+fact that the supremum of the payoff over tracial-cone states is the tracial value $\omqcs$, and that some tracial-cone state attains this supremum, are not in \lib{MIPRE}, which goes only from a tracial strategy to a commuting-operator strategy (Lemma~\ref{lem:tracial-le-co}). Both facts are due to Dykema and Paulsen~\cite[Proposition 4.2]{DykemaPaulsen16}, who prove them for tracial states of a universal algebra. The argument that the vector state of the GNS representation is tracial on the norm closure of the image of the algebra is analogous to one in the file \texttt{MIPRE/Background/Repetition/CommutingRepetition/Tracial/CStarLayer.lean} of \lib{MIPRE}. Our proof that the set of tracial-cone states is compact is adapted from \lib{MIPRE}'s proof \leandecl{MIPRE.Tsirelson.isCompact_stateSpace} that the set of cone states is compact. See Lemma~\ref{lem:tracial-cone-value-eq-comm} and Corollary~\ref{cor:sync-witness}.
 
 \item \textbf{The fixed-point argument.} \emph{Adapted} from the theorem \\ \leandecl{MIPRE.exists_quantumValue_le_half_commutingOperatorValue_eq_one}.
-The upper semidecider is the one of the previous items. See Theorem~\ref{thm:separation-tracial}.
+The argument needs the set $\{(g,p,q):\omqcs(\game_g)<p/q\}$ to be recursively enumerable, which is shown in item~6. See Theorem~\ref{thm:separation-tracial}.
 
 \item \textbf{The correlation lies in $C^s_{qc}$ and outside $C_{qa}$.} \emph{Used.} \lib{MIPRE}'s passage from a tracial strategy to a
 commuting-operator strategy, its sets $C_q$, $C_{qa}$, $C_{qc}$ and the fact that a correlation with payoff above $\omq$ is not in $C_{qa}$. See Corollary~\ref{cor:sync-witness}.
@@ -54,8 +56,8 @@ and the deformation of approximate projective measurements is from Kim, Paulsen 
 \lib{MIPRE} has the orthogonalization of POVMs of de la Salle~\cite{dlS22}, which needs the measurement to sum exactly to $1$ and does not
 apply directly to the approximately normalised families here.
 
-\item \textbf{The universal algebra and the final statement.} \emph{Not in \lib{MIPRE}.} The universal C*-algebra is built in the
-library \leandir{UnivCStar} of this repository. See Theorem~\ref{thm:pvm-universal-instance}, Theorem~\ref{thm:master} and Corollary~\ref{cor:challenge}.
+\item \textbf{The universal algebra and the final statement.} \emph{Not in \lib{MIPRE}.} The universal PVM algebra is built in the
+library \leandir{UnivCStar} of this repository, and the matricial-moment assembly is completed here. See Theorem~\ref{thm:pvm-universal-instance}, Theorem~\ref{thm:master} and Corollary~\ref{cor:challenge}.
 \end{enumerate}
 
 Table~\ref{tab:modified} shows which of our files adapt which files of \lib{MIPRE}, and the results of this blueprint that rest on them. The licence terms are stated in the file headers.
@@ -103,12 +105,12 @@ A game is \emph{synchronous} if $\mX=\mY$, $\mA=\mB$ and $V(x,x,a,b)=0$ whenever
 A strategy gives a correlation, and the value of $\game$ for a kind of strategy is the supremum of the payoffs of the correlations
 of these strategies. There are four kinds.
 \begin{itemize}
-\item A \emph{synchronous strategy} is a dimension $d\geq1$ and a projective measurement $\{E_{xa}\}_{a\in\mA}$ in $M_d(\C)$ for each
+\item A \emph{synchronous quantum strategy} is a dimension $d\geq1$ and a projective measurement $\{E_{xa}\}_{a\in\mA}$ in $M_d(\C)$ for each
 $x\in\mX$. Its correlation is $p(a,b|x,y)=\operatorname{tr}_d(E_{xa}E_{yb})$ and the value is $\omqs(\game)$.
 \item A \emph{tracial strategy} is a unital C*-algebra $\alg$ with a tracial state $\tau$ and a projective measurement
 $\{E_{xa}\}_{a\in\mA}$ in $\alg$ for each $x$. Its correlation is $p(a,b|x,y)=\tau(E_{xa}E_{yb})$, which is
 real and nonnegative since $\tau(E_{xa}E_{yb})=\tau(E_{xa}E_{yb}E_{xa})$, and the value is $\omqcs(\game)$. \lib{MIPRE} calls these commuting
-strategies. A synchronous strategy is the case $\alg=M_d(\C)$, $\tau=\operatorname{tr}_d$, so $\omqs(\game)\leq\omqcs(\game)$.
+strategies. A synchronous quantum strategy is the case $\alg=M_d(\C)$, $\tau=\operatorname{tr}_d$, so $\omqs(\game)\leq\omqcs(\game)$.
 \item A \emph{commuting-operator strategy} is a Hilbert space $\mH$, a unit vector $\ket\psi\in\mH$ and POVMs
 $\{E_{xa}\}_a$ and $\{F_{yb}\}_b$ on $\mH$ with $E_{xa}F_{yb}=F_{yb}E_{xa}$ for all $x,y,a,b$. Its correlation is
 $p(a,b|x,y)=\bra\psi E_{xa}F_{yb}\ket\psi$ and the value is $\omqc(\game)$.
@@ -143,11 +145,12 @@ $\omqcs(\game)\leq\omqc(\game)\leq1$.
   MIPRE.Tsirelson.stateStrategy, MIPRE.Tsirelson.IsConeState.toState, MIPRE.Tsirelson.IsConeState.genData}
 \leanok
 Let $\C\langle e_{xa},f_{yb}\rangle$ be the algebra of noncommutative polynomials, with the involution that conjugates
-coefficients, reverses words and fixes the variables. Let $I$ be the two-sided ideal generated by the relations
-$\sum_ae_{xa}-1$, $\sum_bf_{yb}-1$ and $[e_{xa},f_{yb}]$. The \emph{cone} $K$ is generated by the elements $s^*s$, $s^*e_{xa}s$,
+coefficients, reverses words and fixes the variables. Let $I$ be the two-sided ideal generated by the elements
+$\sum_ae_{xa}-1$, $\sum_bf_{yb}-1$ and $[e_{xa},f_{yb}]$. The \emph{cone} $K$ is the convex cone generated by the elements $s^*s$, $s^*e_{xa}s$,
 $s^*f_{yb}s$, the elements of $I$ and the anti-hermitian elements. A \emph{cone state} is a linear functional $L$ with
 $L(1)=1$ and $\operatorname{Re}L\geq0$ on $K$. The GNS construction turns a cone state $L$ into a commuting-operator strategy,
 whose POVMs $E_{xa},F_{yb}$ are the images of $e_{xa},f_{yb}$ and in which $\langle\psi|E_{xa}F_{yb}|\psi\rangle=L(e_{xa}f_{yb})$.
+The commutators $[e_{xa},f_{yb}]$ express that Alice's and Bob's operators commute, as in a commuting-operator strategy. This definition is \lib{MIPRE}'s, and it is the one with two families of generators. The commutators of arbitrary words in the tracial cone of Definition~\ref{def:tracial-cone} are not in \lib{MIPRE}.
 \end{definition}
 \inmipre
 
@@ -156,7 +159,7 @@ whose POVMs $E_{xa},F_{yb}$ are the images of $e_{xa},f_{yb}$ and in which $\lan
 \uses{def:measurement-algebra}
 \lean{MIPRE.NCPoly.star_mul_mul_mem_qmod_of_mem, MIPRE.Tsirelson.cone_archimedean}
 \leanok
-For every polynomial $s$ the set $s^*Ks=\{s^*ks:k\in K\}$ is contained in $K$. For every polynomial $y$ there is a real number $N$ such that
+For every polynomial $s$, the set $s^*Ks$ is contained in $K$. For every polynomial $y$ there is a real number $N$ such that
 $N\cdot1+y\in K$.
 \end{lemma}
 \inmipre
@@ -165,8 +168,8 @@ $N\cdot1+y\in K$.
 \label{lem:separation}
 \lean{MIPRE.exists_separating_functional_of_archimedean}
 \leanok
-Let $K$ be a convex cone containing $0$ in a real vector space. Let $u\in K$ be such that for every $y$ some real $N$ has
-$Nu+y\in K$, and let $h\notin K$. Then some real linear functional $L$ has $L(u)=1$, $L\geq0$ on $K$ and $L(h)\leq0$. This follows by applying M.~Riesz's extension theorem, which is \texttt{riesz\_extension} in Mathlib, to the cone generated by $K$ and $-h$.
+Let $C$ be a convex cone containing $0$ in a real vector space. Let $u\in C$ be such that for every $y$ some real $N$ has
+$Nu+y\in C$, and let $h\notin C$. Then some real linear functional $L$ has $L(u)=1$, $L\geq0$ on $C$ and $L(h)\leq0$.
 \end{lemma}
 \inmipre
 
@@ -191,7 +194,7 @@ Every cone state $L$ has $|L(w)|\leq1$ on words, and then $\operatorname{Re}L(z)
   MIPRE.Tsirelson.l1_sq_smul_sosPoly_sub_le, MIPRE.Tsirelson.l1_sq_smul_idealPoly_sub_le,
   MIPRE.Tsirelson.l1_sq_smul_sub_roundC_le}
 \leanok
-Every element of $K$ has the form $\sum_is_i^*g_is_i+\sum_tc_tu_t\rho_tv_t$ plus an anti-hermitian element, with $g_i\in\{1,e_{xa},f_{yb}\}$, $c_t\in\C$, words $u_t,v_t$ and relations $\rho_t$. For such a sum $z$ and an integer $N\geq1$, rounding the coefficients of $Ns_i$ and of $N^2c_t$ to
+Every element of $K$ has the form $\sum_is_i^*g_is_i+\sum_tc_tu_t\rho_tv_t$ plus an anti-hermitian element, with $g_i\in\{1,e_{xa},f_{yb}\}$, $c_t\in\C$, words $u_t,v_t$ and generators $\rho_t$ of $I$. For such a sum $z$ and an integer $N\geq1$, rounding the coefficients of $Ns_i$ and of $N^2c_t$ to
 Gaussian integers changes $N^2z$ by an element of $\ell^1$ norm at most $CN$, where $C$ depends on the $s_i$ and the $\rho_t$ but not on $N$.
 \end{lemma}
 \inmipre

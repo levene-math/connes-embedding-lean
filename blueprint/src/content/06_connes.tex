@@ -1,0 +1,144 @@
+\section{The von Neumann algebraic formulation}
+\label{sec:connes}
+
+This section proves the second headline result of Section~\ref{sec:introduction}, the von Neumann algebraic formulation of Connes nonembedding. Theorem~\ref{thm:master} supplies the non-matricial tracial state from which the proof starts. Connes' formulation \cite{Connes76} concerns embeddings of II$_1$ factors into the ultrapower of the hyperfinite II$_1$ factor.
+
+\subsection{Definitions}
+
+\begin{definition}[The hyperfinite II$_1$ factor $R$]
+\label{def:hyperfinite}
+\lean{NonmatricialTrace.Connes.UHF0, NonmatricialTrace.Connes.UHF0.tr,
+  NonmatricialTrace.Connes.L2, NonmatricialTrace.Connes.HR,
+  NonmatricialTrace.Connes.rep, NonmatricialTrace.Connes.bicommutant,
+  NonmatricialTrace.Connes.R, NonmatricialTrace.Connes.Ω,
+  NonmatricialTrace.Connes.τR}
+\leanok
+Let $\alg_0$ be the direct limit of the algebras $M_{2^n}(\C)$ along the unital $*$-homomorphisms $x\mapsto x\otimes1_2$. It is a unital $*$-algebra with a tracial state $\operatorname{tr}$ that restricts to the normalised trace on each $M_{2^n}(\C)$.
+A concrete model is the $*$-algebra of sequences $x_n\in M_{2^n}(\C)$ with $x_{n+1}=x_n\otimes1_2$ for all large $n$, so the entries $x_n$ for small $n$ are unconstrained. The direct limit is the quotient by the sequences that vanish from some index on.
+ Let $H_R$ be the completion of $\alg_0$ in the inner product $\langle a,b\rangle=\operatorname{tr}(a^*b)$ and let $\Omega\in H_R$ be the class of $1$.
+Left multiplication $\lambda(a)$ by $a\in \alg_0$ extends to a bounded operator on $H_R$. The \emph{hyperfinite II$_1$ factor} is the von Neumann algebra $R=\lambda(\alg_0)''\subseteq B(H_R)$ with the trace $\tau_R(x)=\langle \Omega,x\Omega\rangle$.
+\end{definition}
+
+A separate proof, \leandecl{NonmatricialTrace.Connes.isII₁Factor_R}, shows that $R$, with its canonical trace $\tau_R$, satisfies the definition of a II$_1$ factor: it is infinite-dimensional, has trivial centre, and its trace is faithful and normal. The centre is scalar by matrix and UHF trace uniqueness, in the spirit of Murphy~\cite[Theorem~6.2.5]{Murphy90}. $R$ itself is not identified uniquely as the hyperfinite $II_1$ factor.
+
+\begin{definition}[Tracial ultrapower and $R^\omega$]
+\label{def:romega}
+\uses{def:hyperfinite}
+\lean{NonmatricialTrace.Connes.norm2, NonmatricialTrace.Connes.Ell,
+  NonmatricialTrace.Connes.nullIdeal, NonmatricialTrace.Connes.Rω,
+  NonmatricialTrace.Connes.trω}
+\leanok
+Let $(M,\tau)$ be a von Neumann algebra with a faithful normal tracial state, write $\|x\|_2=\tau(x^*x)^{1/2}$ and let $\omega$ be an ultrafilter on $\N$. The tracial ultrapower $M^\omega$ is the quotient of the $*$-algebra of norm bounded sequences in $M$ by the ideal of sequences with $\lim_{n\to\omega}\|x_n\|_2=0$, with the trace $\lim_{n\to\omega}\tau(x_n)$.
+We write $R^\omega$ for the tracial ultrapower of $(R,\tau_R)$.
+The 2-norm is $\|x\|_2=\|x\Omega\|$, which equals $\tau_R(x^*x)^{1/2}$ for every bounded operator $x$ on $H_R$. The trace of a class is well-defined by $\lim_{n\to\omega}\tau_R(x_n)$: the norm bound makes this limit exist, and the null ideal makes it independent of the representing sequence.
+\end{definition}
+
+\begin{definition}[Tracial embedding]
+\label{def:tracial-embedding}
+\uses{def:romega}
+\lean{NonmatricialTrace.Connes.IsFiniteFactor,
+  NonmatricialTrace.Connes.IsII₁Factor,
+  NonmatricialTrace.Connes.TracialEmbedding,
+  NonmatricialTrace.Connes.tracialEmbedding_iff_trω,
+  NonmatricialTrace.Connes.tracialEmbedding_iff_exists,
+  NonmatricialTrace.Connes.tracialEmbedding_iff_injective_trω}
+\leanok
+A \emph{finite factor} is a von Neumann algebra $M$ with trivial centre and a faithful normal tracial state $\tau_M$. It is a \emph{II$_1$ factor} when it is infinite dimensional.
+An embedding of $M$ into $R^\omega$ is a unital $*$-homomorphism $\pi:M\to R^\omega$ with $\operatorname{tr}_\omega\circ\pi=\tau_M$. It is injective because $\tau_M$ is faithful.
+On representing sequences, the condition $\operatorname{tr}_\omega\circ\pi=\tau_M$ says that $\lim_{n\to\omega}\tau_R(x_n)=\tau_M(a)$ for every $a$ and every representative $(x_n)$ of $\pi(a)$; it is equivalent to the same condition for one such representative.
+\end{definition}
+
+In the formal definition, normality of a trace is represented by a square-summable family of vectors and the corresponding sum of vector states. The Hilbert space underlying the factor in Theorem~\ref{thm:connes} lies in universe $0$.
+
+\subsection{Proof of Connes nonembedding}
+
+Let $n,k$ be as in Theorem~\ref{thm:master}, and let $\tau$ be the tracial state on $\pvmalgebra{n}{k}$ that does not have matricial moments.
+
+\begin{lemma}[Embeddable implies matricial]
+\label{lem:embed-matricial}
+\uses{def:romega,def:tracial-embedding,def:matricial-moments}
+\lean{NonmatricialTrace.Connes.MatricialOfTracialEmbedding,
+  NonmatricialTrace.Connes.matricial_of_tracialEmbedding_K,
+  NonmatricialTrace.Connes.routeK}
+\leanok
+Let $\alg=\pvmalgebra{n}{k}$ with generators $e_{xa}$, let $\tau$ be a tracial state on $\alg$ and let $\pi:\alg\to M$ be a unital $*$-homomorphism into a finite factor, with $\tau=\tau_M\circ\pi$. If $M$ has an embedding into $R^\omega$, then $\tau$ has matricial moments.
+\end{lemma}
+
+\begin{proof}
+\uses{thm:K-main,lem:K-telescope,lem:matricial-convex}
+\leanok
+Apply Theorem~\ref{thm:K-main} to the tuple of generators $e_{xa}$. This supplies the required matrix approximations on every finite set of words and for every $\varepsilon>0$. Step~1 of Lemma~\ref{lem:matricial-convex} turns these finite approximations into matricial moments.
+\end{proof}
+
+\begin{lemma}[Matricial moments are a closed convex condition]
+\label{lem:matricial-convex}
+\uses{def:matricial-moments}
+\lean{NonmatricialTrace.Connes.w_exists_extreme_not_matricial_s1,
+  NonmatricialTrace.Connes.w_exists_extreme_not_matricial_s2,
+  NonmatricialTrace.Connes.w_exists_extreme_not_matricial_s2_convex_isMatricial,
+  NonmatricialTrace.Connes.exists_extreme_not_matricial}
+\leanok
+The set of tracial states on $\pvmalgebra{n}{k}$ with matricial moments is convex and closed in the weak$^*$ topology.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The weak$^*$ topology on the state space of $\pvmalgebra{n}{k}$ is the topology of pointwise convergence on elements of $\pvmalgebra{n}{k}$. The words $w(e)$ are elements of $\pvmalgebra{n}{k}$, and each has norm at most $1$ because the $e_{xa}$ are projections. An \emph{$\varepsilon$-approximation} of $\tau$ on a finite set $F$ of words consists of $d\geq1$ and matrices $y_{x,a}\in M_d(\C)$ with $|\operatorname{tr}_d(w(y))-\tau(w(e))|<\varepsilon$ for all $w\in F$. Call $\tau$ \emph{finitely matricial} if it has an $\varepsilon$-approximation on every finite $F$ for every $\varepsilon>0$.
+
+\emph{Step 1, matricial moments are equivalent to finitely matricial.} Suppose $\omega$, $d_i$ and $y_i$ witness matricial moments. Fix $F$ and $\varepsilon$. For each $w\in F$ the set of $i$ with $|\operatorname{tr}_{d_i}(w(y_i))-\tau(w(e))|<\varepsilon$ lies in $\omega$. A finite intersection of sets in $\omega$ lies in $\omega$, so it is nonempty. Any $i$ in it gives an $\varepsilon$-approximation on $F$.
+
+Conversely suppose $\tau$ is finitely matricial. The set of letters is finite and the set of words is countable, so enumerate the words as $w_1,w_2,\dots$. For each $i\geq1$ choose $d_i\geq1$ and $y_i$ giving a $1/i$-approximation on $\{w_1,\dots,w_i\}$. For fixed $m$ and all $i\geq m$ we get $|\operatorname{tr}_{d_i}(w_m(y_i))-\tau(w_m(e))|<1/i$. So the sequence converges to $\tau(w_m(e))$ in the usual sense, hence along every free ultrafilter $\omega$ on $\N$, because such an ultrafilter contains every cofinite set. So $\tau$ has matricial moments.
+
+\emph{Step 2, convexity.} Let $\tau_1,\tau_2$ be tracial states with matricial moments, let $t\in[0,1]$ and let $\tau=t\tau_1+(1-t)\tau_2$. This is a tracial state. Fix a finite set $F$ of words and $\varepsilon>0$. Choose integers $0\leq p\leq q$ with $q\geq1$ such that $r=p/q$ satisfies $|t-r|<\varepsilon/4$. By Step 1 there are $d_1,d_2\geq1$ and matrices $y^1\in M_{d_1}(\C)^{n\times k}$, $y^2\in M_{d_2}(\C)^{n\times k}$ with
+$|\operatorname{tr}_{d_j}(w(y^j))-\tau_j(w(e))|<\varepsilon/4$ for $w\in F$ and $j=1,2$. Put $D=qd_1d_2$ and
+\[
+z_{x,a}=\bigl(y^1_{x,a}\bigr)^{\oplus pd_2}\oplus\bigl(y^2_{x,a}\bigr)^{\oplus(q-p)d_1}\in M_D(\C).
+\]
+The sizes add up to $pd_1d_2+(q-p)d_1d_2=D$. Products and adjoints of block diagonal matrices are computed blockwise, so $w(z)$ is the block diagonal matrix with the corresponding blocks $w(y^1)$ and $w(y^2)$. Hence
+\[
+\operatorname{tr}_D(w(z))=r\operatorname{tr}_{d_1}(w(y^1))+(1-r)\operatorname{tr}_{d_2}(w(y^2)).
+\]
+For $w\in F$ the difference between this and $\tau(w(e))$ is at most
+\[
+r\frac{\varepsilon}{4}+(1-r)\frac{\varepsilon}{4}+|r-t|\,|\tau_1(w(e))-\tau_2(w(e))|<\frac{\varepsilon}{4}+\frac{\varepsilon}{4}\cdot2<\varepsilon,
+\]
+because $|\tau_j(w(e))|\leq1$. So $\tau$ is finitely matricial, hence has matricial moments by Step 1.
+
+\emph{Step 3, closedness.} The set $T$ of tracial states is weak$^*$ closed in the state space, since the conditions $\tau(mn)=\tau(nm)$ are pointwise. So it suffices to show that the set $T_0\subseteq T$ of states with matricial moments is closed under weak$^*$ limits of nets in $T_0$. Let $\tau_\lambda\to\tau$ weak$^*$ with $\tau_\lambda\in T_0$ and $\tau\in T$. Fix $F$ and $\varepsilon>0$. The words in $F$ are finitely many elements of $\pvmalgebra{n}{k}$, so there is $\lambda$ with $|\tau_\lambda(w(e))-\tau(w(e))|<\varepsilon/2$ for all $w\in F$. By Step 1 there is an $\varepsilon/2$-approximation of $\tau_\lambda$ on $F$. By the triangle inequality it is an $\varepsilon$-approximation of $\tau$ on $F$. So $\tau$ is finitely matricial and lies in $T_0$. Weak$^*$ convergence gives convergence on every word, which is all that enters the definition.
+\end{proof}
+
+\begin{lemma}[Extreme tracial states give finite factors]
+\label{lem:extreme-factor}
+\uses{def:tracial-embedding}
+\lean{NonmatricialTrace.Connes.extreme_gns_factor}
+\leanok
+If $\tau$ is an extreme point of the set of tracial states on a separable unital C*-algebra $\alg$, then there are a finite factor $(M,\tau_M)$ on a separable Hilbert space and a unital $*$-homomorphism $\pi:\alg\to M$ such that $\tau_M\circ\pi=\tau$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\pi_\tau:\alg\to B(H_\tau)$ be the GNS representation with cyclic unit vector $\Omega$. The construction uses $M=\pi_\tau(\alg)''$, the vector state $\tau_M(x)=\langle\Omega,x\Omega\rangle$ and the GNS homomorphism with codomain $M$. Separability of $\alg$ implies separability of $H_\tau$.
+Right multiplication on the dense GNS space extends to bounded operators commuting with $\pi_\tau(\alg)$. Approximating vectors in the dense GNS space and using these right multiplications proves $\tau_M(xy)=\tau_M(yx)$ for $x,y\in M$. The same construction shows that $\Omega$ is separating for $M$, so $\tau_M$ is faithful. It is normal because it is a vector state.
+For a central $z\in M$ with $0\leq z\leq1$, define $\varphi_z(a)=\langle\Omega,z\pi_\tau(a)\Omega\rangle$. Centrality and the right multiplication operators show that $\varphi_z$ is tracial, and positivity gives $0\leq\varphi_z(a^*a)\leq\tau(a^*a)$. Put $t=\varphi_z(1)$. If $0<t<1$, then $t^{-1}\varphi_z$ and $(1-t)^{-1}(\tau-\varphi_z)$ are tracial states whose convex combination with weights $t$ and $1-t$ is $\tau$. Extremality forces both to equal $\tau$. Positivity handles $t=0$ and $t=1$, so in every case $\varphi_z=t\tau$. Comparing the associated sesquilinear forms on the dense GNS space then gives $z=t1$. Applying this to a positive contraction obtained by scaling and shifting a self-adjoint central operator, and then to real and imaginary parts, shows that every central operator is scalar. Thus $M$ is a finite factor, and the GNS identity gives $\tau_M(\pi(a))=\tau(a)$ for all $a\in\alg$.
+\end{proof}
+
+\subsection{Proof of the von Neumann algebraic statement}
+
+\begin{theorem}[A II$_1$ factor that does not embed into $R^\omega$]
+\label{thm:connes}
+\uses{def:romega,def:tracial-embedding,thm:master}
+\lean{NonmatricialTrace.Connes.exists_II1_factor_not_embeddable}
+\leanok
+There is a II$_1$ factor $(M,\tau_M)$ on a separable Hilbert space that has no embedding into $R^\omega$ for any nonprincipal ultrafilter $\omega$.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:master,lem:embed-matricial,lem:matricial-convex,lem:extreme-factor}
+\leanok
+The set $T$ of tracial states on $\pvmalgebra{n}{k}$ is compact and convex in the weak$^*$ topology, so it is the weak$^*$ closed convex hull of its extreme points by the Krein--Milman theorem. If every extreme point of $T$ had matricial moments, then by Lemma~\ref{lem:matricial-convex} so would every point of $T$, contradicting Theorem~\ref{thm:master}. So there is an extreme point $\tau'$ without matricial moments.
+By Lemma~\ref{lem:extreme-factor} there are a finite factor $(M,\tau_M)$ on a separable Hilbert space and a unital $*$-homomorphism $\pi:\pvmalgebra{n}{k}\to M$ with $\tau_M\circ\pi=\tau'$.
+If $M$ were finite dimensional, factoriality would make it simple and its left regular representation would identify it with a matrix algebra. Uniqueness of the normalised trace on a matrix algebra would then make $\tau'$ the pullback of that trace through $\pi$, so $\tau'$ would have matricial moments with the constant sequence. Lemma~\ref{lem:extreme-factor} and Definition~\ref{def:tracial-embedding} therefore show that $M$ is a II$_1$ factor.
+If $M$ had an embedding into $R^\omega$ for some nonprincipal ultrafilter $\omega$, then $\tau'$ would have matricial moments by Lemma~\ref{lem:embed-matricial} applied to $\pi$, a contradiction. This proves the statement for every nonprincipal ultrafilter.
+\end{proof}
+
+The statement is the negative answer to Connes' embedding problem in the form of Connes~\cite{Connes76}, Kirchberg~\cite{Kirchberg93} and Brown~\cite[Theorem~6.3.1]{Brown06}.

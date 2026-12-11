@@ -1,68 +1,47 @@
 \section{Introduction}
 \label{sec:introduction}
 
-This blueprint organises a Lean 4 formalisation that some tracial state on a unital C*-algebra, together with
-finitely many elements of the algebra, has moments that are not matricial. These are the moments $\tau(w(e))$ of the words $w$ in
-the elements $e_j$ and $e_j^*$. They are matricial if they are the limits, along an ultrafilter on $\N$, of normalised traces of the
-same words in matrices (Definition~\ref{def:is-matricial}). The statement is
-\leandecl{NonmatricialTrace.Challenge.not_all_matricial} in the file
-\leanfile{NonmatricialTrace/Challenge.lean}, which uses Lean core and \href{https://github.com/leanprover-community/mathlib4}{\lib{Mathlib}} only. It is proved in
-\leanfile{NonmatricialTrace/Solution.lean}.
+This blueprint organises a Lean 4 formalisation of the failure of the Connes embedding property, stated in two forms. These results are a consequence of $\MIPstar=\RE$~\cite{JNVWY20}; this is a formalisation of known mathematics, not a new solution.
 
-\subsection{What is not formalised}
+\subsection{The two main results}
 
-A non-matricial trace is a failure of the Connes embedding property for II$_1$ factors, in a form such as
-\cite[Theorem 7]{Ozawa13}, see also Connes~\cite{Connes76}, Kirchberg~\cite{Kirchberg93} and Pisier~\cite{Pisier20}.
-This equivalence is not formalised here.
+\emph{Connes nonembedding.} The declaration \leandecl{NonmatricialTrace.ConnesChallenge.exists_II1_factor_not_embeddable} states that there is a separable II$_1$ factor which, for any nonprincipal ultrafilter $\omega$, admits no trace-preserving embedding into $R^\omega$. This is Connes' original embedding problem~\cite[page 105]{Connes76}. The statement appears in \leanfile{NonmatricialTrace/ConnesChallenge.lean} and is proved in \leanfile{NonmatricialTrace/ConnesSolution.lean}, which transports the library theorem \leandecl{NonmatricialTrace.Connes.exists_II1_factor_not_embeddable} without changing its model. Theorem~\ref{thm:connes} gives the mathematical statement, and Section~\ref{sec:connes} gives its proof.
 
-\subsection{The route of the proof}
+\emph{Non-matricial moments.} The declaration \leandecl{NonmatricialTrace.Challenge.not_all_matricial} states that there are a unital C*-algebra $\algB$, a tracial state $\tau$ on $\algB$ and a finite family $e$ in $\algB$ whose moments are not matricial. These are the numbers $\tau(w(e))$ for words $w$ in the elements $e_j$ and $e_j^*$; $\tau(w(e))$ must be the $\omega$-limit of normalised matrix traces of the same words, for some ultrafilter $\omega$ on $\N$ (Definition~\ref{def:is-matricial}). The statement appears in \leanfile{NonmatricialTrace/Challenge.lean} and is proved in \leanfile{NonmatricialTrace/Solution.lean}.
 
-The proof follows the synchronous route of Frei~\cite{Frei22}. The library \lib{MIPRE}~\cite{MIPRE} formalises the
-theorem $\MIPstar=\RE$ of Ji, Natarajan, Vidick, Wright and Yuen~\cite{JNVWY20}. In particular it supplies a
-computable map from Turing machines to synchronous games. The synchronous value $\omqs$ of the game is $1$ if the machine
-halts, and its quantum value $\omq$ is at most $1/2$ if it does not. \lib{MIPRE} separates $\omq$ from the
-commuting-operator value $\omqc$ of a bipartite game by a Kleene fixed-point argument. We run the same argument for the
-tracial value $\omqcs$ of a synchronous game, which needs the statements $\omqcs(\game_g)<p/q$, for games $\game_g$ given by a finite description $g$ and rational numbers $p/q$, to be effectively listable, that is, recursively
-enumerable. We obtain this by following the proof that \lib{MIPRE} gives for $\omqc$.
-The outcome is a synchronous game with $\omq\leq1/2$ and $\omqcs=1$. The value $\omqcs$ is
-attained by a tracial strategy, which pulls back to a tracial state on the universal algebra of projective
-measurements, with the same correlation. This correlation lies in $C^s_{qc}$, the set of synchronous elements of $C_{qc}$, and
-outside $C_{qa}$ (Section~\ref{sec:tracial}).
+Both Challenges use Lean core and Mathlib alone. The two formulations have separate public models; their general equivalence is not formalised here. For its standard background, see \cite[Theorem 7]{Ozawa13}, Connes~\cite{Connes76}, Kirchberg~\cite{Kirchberg93} and Pisier~\cite{Pisier20}.
 
-Suppose the moments of this trace were matricial. The contradiction comes from the chain
+\subsection{Obtaining the counterexample}
+
+The proof uses the synchronous matrix approximation and spectral rounding of Frei~\cite{Frei22}, and the upstream MIPRE development of Ji, Natarajan, Vidick, Wright and Yuen~\cite{JNVWY20,MIPRE}. MIPRE supplies a computable map from Turing machines to synchronous games, with synchronous value $1$ on halting and quantum value at most $1/2$ otherwise. It also supplies the cone-state GNS construction, Riesz separation and the coded certificate machinery used from the cone through to recursive enumerability. We adapt this architecture from the commuting-operator value $\omqc$ of a bipartite game to the tracial value $\omqcs$ of a synchronous game, in particular its upper-semidecider and the fixed-point separation using Kleene's second recursion theorem (Section~\ref{sec:tracial}).
+
+This produces a game with $\omq\leq1/2$ and $\omqcs=1$. Compactness of the tracial state space gives a maximising tracial-cone state and hence a tracial strategy attaining $\omqcs$. Its correlation is synchronous and lies outside $C_{qa}$. Pulling the resulting trace back to the universal algebra of projective measurements gives the non-matricial state used by both results (Section~\ref{sec:tracial}).
+
+If its moments were matricial, finite-dimensional approximation would give a correlation in $C_{qa}$ through the chain
 \[
 \begin{array}{c}
 \text{matricial moments}\\
 \Downarrow\\
 \text{approximately matricial trace}\\
 \Downarrow\\
-\text{matrix projective measurements close to approximate ones}\\
+\text{matrix approximations by projective measurements}\\
 \Downarrow\\
-\text{correlation in } C_{qa} .
+\text{a correlation in }C_{qa}
 \end{array}
 \]
-The first implication replaces the matrices that approximate the generators by positive contractions. It takes their Hermitian parts and clips the spectra of these to $[0,1]$, using the
-convergence of the moments of words of length at most $4$ (Section~\ref{sec:matricial-moments}). The second implication uses spectral rounding and the
-deformation of approximate projective measurements of Kim, Paulsen and Schafhauser~\cite{KPS18} to replace the positive contractions by projective measurements. The third implication lets the
-matrix measurements act on a maximally entangled state and takes a limit (Section~\ref{sec:literature}). The dictionary between tracial states and synchronous
-correlations is that of Paulsen, Severini, Stahlke, Todorov and Winter~\cite{PSSTW16}.
+which is a contradiction. The first step takes Hermitian parts and clips their spectra to $[0,1]$, using Frei's lifting argument. The second uses Frei's spectral rounding and the deformation of approximate projective measurements of Kim, Paulsen and Schafhauser~\cite{KPS18}. The third uses the matrix measurements on a maximally entangled state. The dictionary between tracial states and synchronous correlations is that of Paulsen, Severini, Stahlke, Todorov and Winter~\cite{PSSTW16}.
+
+For the original formulation, the non-matricial state is then replaced by an extreme one. Its GNS factor supplies a finite factor, shown to be infinite dimensional, and the bicommutant and self-adjoint Kaplansky density theorems turn an embedding into $R^\omega$ into matrix approximations (Sections~\ref{sec:kaplansky-guide} and~\ref{sec:connes}). This contradicts the choice of the extreme state.
 
 \subsection{Conventions and layout}
 
-Alphabets of games are finite and nonempty and matrix sizes $d$ are at least $1$. We write $\operatorname{tr}_d=d^{-1}\operatorname{Tr}$ on $M_d(\C)$.
-A \emph{projective measurement} in a unital C*-algebra is a finite family of projections $E_a$ with $\sum_aE_a=1$. They are then pairwise orthogonal, as in the proof of Theorem~\ref{thm:pvm-universal-instance}. Projective measurements and Alice's POVMs are written $E_{xa}$, with $x$ the question, and Bob's POVMs are written $F_{yb}$. Lowercase $e_{xa}$ and $f_{yb}$ are the generators of the universal and free algebras of Sections~\ref{sec:external} to~\ref{sec:matricial-moments}.
+Inner products are conjugate linear in the first variable. Game alphabets are finite and nonempty and matrix sizes $d$ are at least $1$. We write $\operatorname{tr}_d=d^{-1}\operatorname{Tr}$ on $M_d(\C)$.
+A \emph{projective measurement} in a unital C*-algebra is a finite family of projections $E_a$ with $\sum_aE_a=1$. They are then pairwise orthogonal, as in the proof of Theorem~\ref{thm:pvm-universal-instance}. Projective measurements and Alice's POVMs are written $E_{xa}$, with $x$ the question, and Bob's POVMs are written $F_{yb}$. Lowercase $e_{xa}$ and $f_{yb}$ are the generators of the universal and free algebras.
 
-The proofs in this blueprint are sketches of proofs formalised in Lean, and the Lean files are the authority. A result of \lib{MIPRE} or of the
-literature that our Lean files use as it stands is stated with the names of its Lean declarations and without a proof.
-\printonly{Under each statement this PDF shows only the main Lean declaration. The web version lists every declaration that the statement refers to, including auxiliary lemmas, in the pop-up behind the \leanlabel{} label.}
+Sections~\ref{sec:external} and~\ref{sec:literature} describe the results used from MIPRE and the literature.
+Section~\ref{sec:tracial} proves the tracial separation. Section~\ref{sec:matricial-moments} turns it into the moment-form theorem.
+Section~\ref{sec:kaplansky-guide} proves the bicommutant and Kaplansky steps, and Section~\ref{sec:connes} uses them for the original formulation.
+A result used from MIPRE or the literature without modification is given its Lean declaration without another proof.
+\printonly{Under each statement this PDF gives its main Lean declaration. The \href{https://levene-math.github.io/connes-embedding-lean/}{web version} gives the full dependency graph and auxiliary declarations in the pop-up behind the \leanlabel{} label.}
 
-Section~\ref{sec:external} compares our proof with \lib{MIPRE} and lists the \lib{MIPRE} results used. Section~\ref{sec:literature}
-covers results of Paulsen, Severini, Stahlke, Todorov and Winter and of Kim, Paulsen and Schafhauser, with spectral rounding as in Frei, in the namespaces
-\leannsdir{PSSTW}{NonmatricialTrace/PSSTW} and \leannsdir{KPS}{NonmatricialTrace/KPS}.
-Section~\ref{sec:tracial} is the tracial separation, in the namespace \leannsdir{Tracial}{NonmatricialTrace/Tracial}.
-Section~\ref{sec:matricial-moments} treats the universal algebra and the matricial moments and proves the main theorem. The three
-namespaces are under \texttt{NonmatricialTrace}.
-
-The repository \url{https://github.com/levene-math/connes-embedding-lean} holds the Lean sources. The files
-\leanfile{NonmatricialTrace/Challenge.lean} and \leanfile{NonmatricialTrace/Solution.lean} form a challenge and solution pair in the format of the Palomar comparator. The comparator checks that the Solution proves
-the Challenge statement using only the axioms \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+The repository \url{https://github.com/levene-math/connes-embedding-lean} holds the sources. The two independent Palomar entries use the pairs \leanfile{NonmatricialTrace/Challenge.lean} and \leanfile{NonmatricialTrace/Solution.lean}, and \leanfile{NonmatricialTrace/ConnesChallenge.lean} and \leanfile{NonmatricialTrace/ConnesSolution.lean}.

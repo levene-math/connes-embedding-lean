@@ -2,6 +2,8 @@
 # kernel and NanoDa replay), run as a preflight before a submission. It is not a submission.
 # On demand only, since it takes up to 19,800 s on a GitHub-hosted runner.
 # `pipeline_commit` must equal the `uses` SHA below; bump both together.
+# Each dispatch checks one configuration. Two entries require two submissions at
+# the same commit, selecting comparator.json and comparator-connes.json in turn.
 name: Palomar preflight
 
 on:
@@ -15,6 +17,10 @@ on:
         description: Lowercase identifier for the report artifact
         required: false
         default: preflight001
+      comparator_config_path:
+        description: "Comparator configuration path: comparator.json or comparator-connes.json (one per dispatch)"
+        required: false
+        default: comparator.json
 
 permissions:
   contents: read
@@ -29,4 +35,4 @@ jobs:
       request_id: ${{ inputs.request_id }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: ${{ format('{{"comparator_config_path":"{0}","authorization_relationship":"I am a responsible author or maintainer"}}', inputs.comparator_config_path) }}

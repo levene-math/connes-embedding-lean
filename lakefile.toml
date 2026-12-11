@@ -36,6 +36,15 @@ roots = ["NonmatricialTrace.Challenge"]
 name = "NonmatricialTraceSolution"
 roots = ["NonmatricialTrace.Solution"]
 
+# The original Connes pair (comparator-connes.json).
+[[lean_lib]]
+name = "NonmatricialTraceConnesChallenge"
+roots = ["NonmatricialTrace.ConnesChallenge"]
+
+[[lean_lib]]
+name = "NonmatricialTraceConnesSolution"
+roots = ["NonmatricialTrace.ConnesSolution"]
+
 # The blueprint's declaration checker, `lake exe checkdecls blueprint/lean_decls`
 # (scripts/CheckBlueprintDecls.lean). The project's own executable, because the Challenge and
 # Solution roots declare the same names and cannot be imported together, and because the

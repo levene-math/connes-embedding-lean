@@ -19,7 +19,10 @@
   fetch("decls.json").then(function (r) { return r.json(); }).then(function (idx) {
     var hit = idx[name];
     var url, where;
-    if (hit) {
+    if (hit && hit.rev) {
+      url = mipre + "/blob/" + hit.rev + "/" + hit.path + "#L" + hit.line;
+      where = "the pinned MIPRE repository";
+    } else if (hit) {
       url = repo + "/blob/main/" + hit.path + "#L" + hit.line;
       where = "this repository";
     } else {

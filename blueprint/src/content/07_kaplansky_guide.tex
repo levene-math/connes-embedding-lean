@@ -1,0 +1,274 @@
+% Proof of matricial_of_tracialEmbedding through bicommutant and Kaplansky density.
+% Lean file NonmatricialTrace/Connes/KaplanskyRoute.lean.
+\section{The bicommutant theorem and Kaplansky density}
+\label{sec:kaplansky-guide}
+
+This section establishes the operator-algebraic ingredients needed for the proof of Lemma~\ref{lem:embed-matricial} and for the general implication in Theorem~\ref{thm:K-main}. Many of the proofs in this section follow Murphy~\cite[Chapter~4]{Murphy90}; all page references to that book are to its 1990 edition.
+
+The operator-algebraic arguments overlap with Tau Ceti, which was used as a guide to the proofs. Mathlib at our pinned revision does not supply the required density results. Tau Ceti currently targets Lean \texttt{v4.37.0-rc1}, while this project and its MIPRE dependency are pinned at \texttt{v4.35.0-rc3}. Rather than port the MIPRE-based development to a different toolchain, we prove the results needed here in the existing pinned environment.
+
+Throughout, $\alg$ is a unital $*$-subalgebra of $B(H)$, not necessarily norm closed, and $\alg'$, $\alg''$ are its commutant and double commutant.
+
+\subsection{Strong approximation}
+\label{ssec:K-mathlib}
+
+\begin{definition}[Strong approximation]
+\label{def:K-strongApprox}
+\lean{NonmatricialTrace.Connes.StrongApprox}
+\leanok
+Let $H$ be a Hilbert space, $S\subseteq B(H)$ and $x\in B(H)$. Say that $x$ is \emph{strongly approximable} by $S$ if for every finite set $F\subseteq H$ and every $\delta>0$ there is $a\in S$ with $\|(a-x)\xi\|<\delta$ for all $\xi\in F$.
+Say that $x$ is \emph{weakly approximable} by $S$ if for every finite set $F\subseteq H\times H$ and every $\delta>0$ there is $a\in S$ with $|\langle\eta,(a-x)\xi\rangle|<\delta$ for all $(\xi,\eta)\in F$.
+\end{definition}
+
+The sets $\{v:\|(v-x)\xi\|<\delta \text{ for } \xi\in F\}$ form a base of neighbourhoods of $x$ in the strong topology of Murphy~\cite[p.~113]{Murphy90}. So $x$ is strongly approximable by $S$ exactly when $x$ lies in the strong closure of $S$. The analogous finite-pair condition characterises the weak closure.
+
+ \subsection{The double commutant theorem}
+\label{ssec:K-bicommutant-proof}
+
+For $\xi\in H$ let $K_\xi$ be the closure of $\{a\xi:a\in \alg\}$ and let $p_\xi$ be the orthogonal projection onto it. For $n\geq1$ let $H^{(n)}$ be the $\ell^2$ direct sum of $n$ copies of $H$, and for $u\in B(H)$ let $\varphi(u)\in B(H^{(n)})$ act as $u$ in each coordinate.
+
+\begin{lemma}[Invariant subspaces give commutant projections]
+\label{lem:K-B1}
+\leanok
+Let $K\subseteq H$ be a closed subspace with $aK\subseteq K$ for all $a\in \alg$ and let $p$ be the projection onto $K$. Then $p\in \alg'$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_bicommutant_strongApprox_s1}
+\leanok
+For $a\in \alg$ both $a$ and $a^*$ leave $K$ invariant, so $K^\perp$ is also $a$-invariant. Then $pa=pap=ap$.
+\end{proof}
+
+\begin{lemma}[One vector]
+\label{lem:K-B2}
+\uses{lem:K-B1}
+\leanok
+Let $x\in \alg''$ and $\xi\in H$. Then $x\xi\in K_\xi$. So for every $\delta>0$ there is $a\in \alg$ with $\|(a-x)\xi\|<\delta$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_bicommutant_strongApprox_s2}
+\leanok
+The subspace $K_\xi$ is $\alg$-invariant, so $p_\xi\in \alg'$ by Lemma~\ref{lem:K-B1}. Since $1\in \alg$ we have $\xi\in K_\xi$. Then $x\xi=xp_\xi\xi=p_\xi x\xi\in K_\xi$.
+\end{proof}
+
+\begin{lemma}[Amplification]
+\label{lem:K-B3}
+\leanok
+For $x\in \alg''$ the operator $\varphi(x)$ lies in $\varphi(\alg)''$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_bicommutant_strongApprox_s3}
+\leanok
+An operator $w$ on $H^{(n)}$ is a matrix $(w_{ij})$ of operators on $H$, with $w_{ij}=P_iwJ_j$ for the coordinate projection $P_i$ and inclusion $J_j$. The relation $w\varphi(a)=\varphi(a)w$ holds exactly when $w_{ij}a=aw_{ij}$ for all $i,j$. So $w\in\varphi(\alg)'$ means that every entry lies in $\alg'$, and then $x$ commutes with every entry, so $\varphi(x)$ commutes with $w$. This is the argument of Murphy~\cite[pp.~115--116]{Murphy90}.
+\end{proof}
+
+\begin{theorem}[Double commutant theorem, density half, {\cite{vonNeumann30}}]
+\label{thm:K-bicommutant}
+\uses{def:K-strongApprox}
+\lean{NonmatricialTrace.Connes.bicommutant_strongApprox}
+\leanok
+Every $x\in \alg''$ is strongly approximable by $\alg$.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:K-B2,lem:K-B3}
+\leanok
+Let $F=\{\xi_1,\dots,\xi_n\}$ and $\delta>0$. If $n=0$ then $a=0$ will do, so let $n\geq1$. The set $\varphi(\alg)$ is a unital $*$-subalgebra of $B(H^{(n)})$. By Lemma~\ref{lem:K-B3} and Lemma~\ref{lem:K-B2} applied to $\varphi(\alg)$, $\varphi(x)$ and the vector $\Xi=(\xi_1,\dots,\xi_n)$ there is $a\in \alg$ with $\|(\varphi(a)-\varphi(x))\Xi\|<\delta$. This norm is $\big(\sum_i\|(a-x)\xi_i\|^2\big)^{1/2}$, which bounds each $\|(a-x)\xi_i\|$.
+\end{proof}
+
+ \subsection{The Kaplansky density theorem}
+\label{ssec:K-kaplansky-proof}
+
+ Let $\alg_{sa}$ be the self-adjoint elements of $\alg$ and $\overline{\alg}$ the norm closure of $\alg$, which is a C*-algebra. Let $f(t)=2t/(1+t^2)$ and $g(s)=s/(1+\sqrt{1-s^2})$ for $|s|\leq1$. Then $f$ maps $\mathbb R$ into $[-1,1]$, $g$ maps $[-1,1]$ into itself, and $f(g(s))=s$. For a self-adjoint operator $y$ write $r(y)=(1+y^2)^{-1}$, so $f(y)=2y\,r(y)$.
+
+\begin{lemma}[A common bound]
+\label{lem:K-K0}
+\leanok
+For every finite $E\subseteq H$ there is $c\geq1$ with $\|\zeta\|<c$ for all $\zeta\in E$. If $T\in B(H)$ and $\|T\|<\delta/c$, then $\|T\zeta\|<\delta$ for $\zeta\in E$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s1}
+\leanok
+Take $c=1+\sum_{\zeta\in E}\|\zeta\|$, which also works for empty $E$. For the second claim, $\|T\zeta\|\leq\|T\|\,\|\zeta\|\leq\|T\|\,c<\delta$.
+\end{proof}
+
+\begin{lemma}[Weak approximation by self-adjoint elements]
+\label{lem:K-K1}
+\uses{thm:K-bicommutant,lem:K-K0}
+\leanok
+Every self-adjoint $x\in \alg''$ is weakly approximable by $\alg_{sa}$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s2}
+\leanok
+Let $F\subseteq H\times H$ be finite and $\delta>0$. Let $E\subseteq H$ be the set of all vectors occurring in $F$ and $c\geq1$ as in Lemma~\ref{lem:K-K0} for $E$. Theorem~\ref{thm:K-bicommutant} gives $a\in \alg$ with $\|(a-x)\zeta\|<\delta/c$ for $\zeta\in E$. Put $b=(a+a^*)/2\in \alg_{sa}$. For $(\xi,\eta)\in F$ we have $\langle\eta,(a^*-x)\xi\rangle=\overline{\langle\xi,(a-x)\eta\rangle}$ because $x=x^*$. Both $|\langle\eta,(a-x)\xi\rangle|$ and $|\langle\xi,(a-x)\eta\rangle|$ are less than $\delta$. So $|\langle\eta,(b-x)\xi\rangle|<\delta$.
+\end{proof}
+
+\begin{lemma}[Weak to strong for real subspaces]
+\label{lem:K-K2}
+\uses{def:K-strongApprox}
+\leanok
+Let $V\subseteq B(H)$ be a real linear subspace and let $x$ be weakly approximable by $V$. Then $x$ is strongly approximable by $V$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s3}
+\leanok
+Let $F=\{\xi_1,\dots,\xi_n\}$ and $\delta>0$. If $n=0$ any element of $V$ will do, for instance $0$. So let $n\geq1$. Regard $H^{(n)}$ as a real Hilbert space with inner product $\operatorname{Re}\langle\cdot,\cdot\rangle$. For $u\in B(H)$ write $u\Xi=(u\xi_1,\dots,u\xi_n)\in H^{(n)}$, where $\Xi=(\xi_1,\dots,\xi_n)$. Let $W=\{u\Xi:u\in V\}$, a real subspace of $H^{(n)}$, and $v=x\Xi$. It suffices to show $v\in\overline W$, since then some $u\in V$ has $\|u\Xi-v\|<\delta$, and this norm bounds each $\|(u-x)\xi_i\|$. In a real Hilbert space $\overline W=(W^\perp)^\perp$. So it suffices to show $\operatorname{Re}\langle w,v\rangle=0$ for every $w=(w_1,\dots,w_n)\in W^\perp$.
+Let $w\in W^\perp$ and $\epsilon>0$. Weak approximability on the pairs $(\xi_i,w_i)$ with radius $\epsilon/n$ gives $u\in V$ with $\big|\sum_i\langle w_i,(u-x)\xi_i\rangle\big|<\epsilon$. The sum equals $\langle w,u\Xi\rangle-\langle w,v\rangle$ and $\operatorname{Re}\langle w,u\Xi\rangle=0$ since $w\perp W$. So $|\operatorname{Re}\langle w,v\rangle|<\epsilon$. As $\epsilon$ is arbitrary, $\operatorname{Re}\langle w,v\rangle=0$.
+\end{proof}
+\begin{lemma}[Resolvent bounds]
+\label{lem:K-K3a}
+\leanok
+Let $a\in B(H)$ be self-adjoint. Then $1+a^2$ is invertible in $B(H)$ with a two-sided inverse $r(a)$, the operator $r(a)$ is self-adjoint and commutes with $a$, and $\|r(a)\|\leq1$ and $\|a\,r(a)\|\leq1/2$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s4}
+\leanok
+For $\eta\in H$ we have $\langle\eta,(1+a^2)\eta\rangle=\|\eta\|^2+\|a\eta\|^2\geq\|\eta\|^2$. So the self-adjoint operator $1+a^2$ is bounded below, and a self-adjoint operator that is bounded below is invertible. Its inverse $r(a)$ is self-adjoint, and it commutes with $a$ because $1+a^2$ does. For the bounds fix $\xi\in H$ and put $\eta=r(a)\xi$. Then
+\[
+\|\eta\|^2+\|a\eta\|^2=\operatorname{Re}\langle\eta,(1+a^2)\eta\rangle=\operatorname{Re}\langle\eta,\xi\rangle\leq\|\eta\|\,\|\xi\|.
+\]
+Since $\|\eta\|\,\|\xi\|\leq\|\eta\|^2+\|\xi\|^2/4$, we get $\|a\eta\|^2\leq\|\xi\|^2/4$, so $\|a\eta\|\leq\|\xi\|/2$. Also $\|\eta\|^2\leq\|\eta\|^2+\|a\eta\|^2\leq\|\eta\|\,\|\xi\|$, so $\|\eta\|\leq\|\xi\|$. The case $\eta=0$ is immediate, and otherwise we divide by $\|\eta\|$. Thus $\|r(a)\xi\|\leq\|\xi\|$ and $\|a\,r(a)\xi\|\leq\|\xi\|/2$.
+\end{proof}
+
+\begin{lemma}[Cayley estimate]
+\label{lem:K-K3}
+\uses{lem:K-K3a}
+\leanok
+Let $a,y\in B(H)$ be self-adjoint and $\xi\in H$. Here $f(a)=2a\,r(a)$ with $r$ as in Lemma~\ref{lem:K-K3a}, and likewise for $y$. Put $\eta_1=r(y)\xi$ and $\eta_2=y\,r(y)\xi$. Then
+\[
+\|(f(a)-f(y))\xi\|\leq2\|(a-y)\eta_1\|+\|(a-y)\eta_2\|.
+\]
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s5}
+\leanok
+The proof uses $r(a)(1+a^2)=1$, $(1+y^2)r(y)=1$ and $r(a)a=a\,r(a)$ from Lemma~\ref{lem:K-K3a}. By the first two, $r(a)\big(a(1+y^2)-(1+a^2)y\big)r(y)=r(a)a-y\,r(y)$, and by the third this is $\tfrac12(f(a)-f(y))$. Expanding $a(1+y^2)-(1+a^2)y=(a-y)+a(y-a)y$ gives
+\[
+f(a)-f(y)=2r(a)(a-y)r(y)+2r(a)a(y-a)y\,r(y).
+\]
+Apply both sides to $\xi$ and use $\|r(a)\|\leq1$ and $\|r(a)a\|=\|a\,r(a)\|\leq1/2$.
+\end{proof}
+\begin{lemma}[Cayley transform of $x$]
+\label{lem:K-K4a}
+\uses{lem:K-K3a}
+\leanok
+Let $x\in \alg''$ be self-adjoint with $\|x\|\leq1$ and put $y=g(x)$. Then $y$ is self-adjoint, $y\in \alg''$ and $2y\,r(y)=x$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s6}
+\leanok
+The spectrum of $x$ lies in $[-1,1]$, where $g$ is continuous. So $y=\mathrm{cfc}(g,x)$ is self-adjoint and $\mathrm{cfc}(f,y)=\mathrm{cfc}(f\circ g,x)=x$, because $f\circ g=\mathrm{id}$ on $[-1,1]$. Every $z\in \alg'$ commutes with $x$, hence with $y$ by continuous functional calculus. Commutation with $z^*$ follows in the same way, so $y\in \alg''$.
+\end{proof}
+
+\begin{lemma}[Cayley transform of an element of $\alg$]
+\label{lem:K-K4b}
+\uses{lem:K-K3a}
+\leanok
+For self-adjoint $a\in \alg$ the operator $f(a)=2a\,r(a)$ is self-adjoint with $\|f(a)\|\leq1$, and it is a norm limit of self-adjoint elements of $\alg$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s7}
+\leanok
+By Lemma~\ref{lem:K-K3a} the operator $f(a)$ is self-adjoint, since $r(a)$ is self-adjoint and commutes with $a$, and $\|f(a)\|\leq1$. Let $\lambda=1/(1+\|a\|^2)$ and $T=1-\lambda(1+a^2)$. Then $T$ is self-adjoint, and for $\eta\in H$
+\[
+0\leq\langle\eta,T\eta\rangle=\|\eta\|^2-\lambda\big(\|\eta\|^2+\|a\eta\|^2\big)\leq(1-\lambda)\|\eta\|^2,
+\]
+where the lower bound uses $\|a\eta\|\leq\|a\|\,\|\eta\|$. For a self-adjoint operator the norm is the supremum of $|\langle\eta,T\eta\rangle|$ over unit vectors, so $\|T\|\leq1-\lambda<1$. Hence the Neumann series converges in norm and
+\[
+r(a)=\lambda\big(1-T\big)^{-1}=\lambda\sum_{k\geq0}\big(1-\lambda(1+a^2)\big)^k.
+\]
+The partial sums $s_N=\lambda\sum_{k\leq N}T^k$ are real polynomials in $a$, so $s_N\in \alg_{sa}$, and $2a\,s_N\in \alg_{sa}$ since $a$ commutes with $s_N$. They converge in norm to $f(a)$.
+\end{proof}
+
+\begin{lemma}[Rescaling]
+\label{lem:K-K5}
+\leanok
+Let $b\in B(H)$ be self-adjoint with $\|b\|\leq1$ and let $b$ be a norm limit of self-adjoint elements of $\alg$. Then for every $\epsilon>0$ there is a self-adjoint $a\in \alg$ with $\|a\|\leq1$ and $\|a-b\|<\epsilon$.
+\end{lemma}
+\begin{proof}
+\lean{NonmatricialTrace.Connes.w_kaplansky_selfAdjoint_s8}
+\leanok
+Choose a self-adjoint $a_0\in \alg$ with $\|a_0-b\|<\epsilon/2$. If $\|a_0\|\leq1$ take $a=a_0$. Otherwise take $a=a_0/\|a_0\|$. Since $\|b\|\leq1$ we have $\|a_0\|\leq\|a_0-b\|+\|b\|<\epsilon/2+1$, so $\|a-a_0\|=\|a_0\|-1<\epsilon/2$ and $\|a-b\|<\epsilon$.
+\end{proof}
+
+\begin{theorem}[Kaplansky density theorem, self-adjoint form, {\cite{Kaplansky51}}]
+\label{thm:K-kaplansky}
+\uses{def:K-strongApprox,thm:K-bicommutant}
+\lean{NonmatricialTrace.Connes.kaplanskySelfAdjoint}
+\leanok
+Let $x\in \alg''$ be self-adjoint. Then $x$ is strongly approximable by the set of self-adjoint $a\in \alg$ with $\|a\|\leq\|x\|$.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:K-bicommutant,lem:K-K0,lem:K-K1,lem:K-K2,lem:K-K3,lem:K-K4a,lem:K-K4b,lem:K-K5}
+\leanok
+If $x=0$ take $a=0$. Otherwise put $x'=x/\|x\|$, so $x'\in \alg''$ is self-adjoint with $\|x'\|=1$. Let $F$ be finite and $\delta>0$, and put $\delta'=\delta/\|x\|$. We find $a_1\in \alg_{sa}$ with $\|a_1\|\leq1$ and $\|(a_1-x')\xi\|<\delta'$ for $\xi\in F$. Then $\|x\|a_1$ is self-adjoint in $\alg$ with norm at most $\|x\|$ and $\|(\|x\|a_1-x)\xi\|<\delta$.
+Let $y=g(x')$ as in Lemma~\ref{lem:K-K4a}. By Lemma~\ref{lem:K-K1} and Lemma~\ref{lem:K-K2} applied to the real subspace $\alg_{sa}$, the operator $y$ is strongly approximable by $\alg_{sa}$. Choose $a\in \alg_{sa}$ with $\|(a-y)\eta\|<\delta'/6$ for the finitely many vectors $\eta=r(y)\xi$ and $\eta=y\,r(y)\xi$ with $\xi\in F$. By Lemma~\ref{lem:K-K3} and $2y\,r(y)=x'$ we get $\|(f(a)-x')\xi\|<\delta'/2$ for $\xi\in F$. Let $c\geq1$ be as in Lemma~\ref{lem:K-K0} for $F$. By Lemma~\ref{lem:K-K4b} and Lemma~\ref{lem:K-K5} there is a self-adjoint $a_1\in \alg$ with $\|a_1\|\leq1$ and $\|a_1-f(a)\|<\delta'/(2c)$. Then $\|(a_1-x')\xi\|<\delta'$ for $\xi\in F$.
+\end{proof}
+
+\subsection{From Kaplansky to matricial moments}
+\label{ssec:K-assembly}
+
+Many of the arguments used here may be found in Murphy~\cite[Chapter~4]{Murphy90}. We now apply Theorem~\ref{thm:K-kaplansky} to the matrix approximation problem. Recall from Definition~\ref{def:hyperfinite} that $R=\lambda(\alg_0)''$ with $\lambda$ the left regular representation, and $\tau_R(x)=\langle\Omega,x\Omega\rangle$.
+For a tuple $y=(y_1,\dots,y_m)$ in a $*$-ring and a word $w$ in the letters $y_j$ and $y_j^*$, write $w(y)$ for its evaluation and $\ell(y)$ for the value of a single letter $\ell$.
+
+\begin{lemma}[Kaplansky in $R$]
+\label{lem:K-A1}
+\lean{NonmatricialTrace.Connes.exists_rep_approx_selfAdjoint, NonmatricialTrace.Connes.exists_rep_approx}
+\uses{thm:K-kaplansky,def:hyperfinite}
+\leanok
+Let $x\in R$, $F\subseteq H_R$ finite and $\delta>0$. Then there is $a\in \alg_0$ with $\|\lambda(a)\|\leq2\|x\|$, and $\|(\lambda(a)-x)\xi\|<\delta$ and $\|(\lambda(a)^*-x^*)\xi\|<\delta$ for all $\xi\in F$.
+\end{lemma}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:K-kaplansky} to the unital $*$-algebra $\lambda(\alg_0)$, whose double commutant is $R$, and to the real and imaginary parts $h,k\in R$ of $x$ with radius $\delta/2$. This gives $a_h,a_k\in \alg_0$ with $\lambda(a_h),\lambda(a_k)$ self-adjoint of norm at most $\|h\|,\|k\|\leq\|x\|$. Take $a=a_h+ia_k$. The triangle inequality gives $\|\lambda(a)\|\leq\|h\|+\|k\|\leq2\|x\|$. Moreover $\lambda(a)-x=(\lambda(a_h)-h)+i(\lambda(a_k)-k)$ and $\lambda(a)^*-x^*=(\lambda(a_h)-h)-i(\lambda(a_k)-k)$, so both approximation errors are less than $\delta/2+\delta/2=\delta$.
+\end{proof}
+
+\begin{lemma}[Telescoping]
+\label{lem:K-A2}
+\label{lem:K-telescope}
+\lean{NonmatricialTrace.Connes.norm_wordEval_sub_apply_le}
+\leanok
+Let $z,x$ be $m$-tuples in $B(H)$ with $\|z_j\|\leq C$ for all $j$ and some $C\geq1$, let $\xi\in H$ and let $w$ be a word. Suppose $\|(\ell(z)-\ell(x))v(x)\xi\|\leq\eta$ for every letter $\ell$ and every suffix $v$ of $w$. Then $\|(w(z)-w(x))\xi\|\leq|w|\,C^{|w|}\eta$.
+\end{lemma}
+\begin{proof}
+\leanok
+Induction on $w$. For $w=\ell v$ we have $(w(z)-w(x))\xi=\ell(z)(v(z)-v(x))\xi+(\ell(z)-\ell(x))v(x)\xi$, and $\|\ell(z)\|\leq C$.
+\end{proof}
+
+\begin{lemma}[Traces in $\alg_0$ are matrix traces]
+\label{lem:K-A3}
+\uses{def:hyperfinite}
+\lean{NonmatricialTrace.Connes.exists_level_tr_wordEval}
+\leanok
+For $a_1,\dots,a_m\in \alg_0$ and a finite set $s$ of words there is $N$ with $\operatorname{tr}(w(a))=\operatorname{tr}_{2^N}(w(a_{1,N},\dots,a_{m,N}))$ for all $w\in s$, where $a_{j,N}\in M_{2^N}(\C)$ is the $N$-th entry of $a_j$.
+\end{lemma}
+\begin{proof}
+\leanok
+Words are computed entrywise, and the normalised traces of the entries of an element of $\alg_0$ are eventually equal to its trace.
+\end{proof}
+
+\begin{proposition}[$R$ has matricial moments]
+\label{prop:K-R-matricial}
+\lean{NonmatricialTrace.Connes.R_matricial_approx}
+\uses{lem:K-A1,lem:K-A2,lem:K-A3}
+\leanok
+Let $x_1,\dots,x_m\in R$, let $s$ be a finite set of words and $\epsilon>0$. Then there are $d\geq1$ and $y\in M_d(\C)^m$ with $|\operatorname{tr}_d(w(y))-\tau_R(w(x))|<\epsilon$ for all $w\in s$.
+\end{proposition}
+\begin{proof}
+\leanok
+Let $C=1+2\sum_j\|x_j\|$, let $K$ be the supremum of the lengths of words in $s$ with the empty supremum equal to $0$, and put $\eta=\epsilon/\big(2(\|\Omega\|+1)(K+1)C^K\big)$. Let $G$ be the finite set of vectors $v(x)\Omega$ with $v$ a suffix of a word in $s$. Lemma~\ref{lem:K-A1} with $F=G$ and $\delta=\eta$ gives $a_j\in \alg_0$. Put $z_j=\lambda(a_j)$. Its factor $2$ estimate gives $\|z_j\|\leq2\|x_j\|\leq C$. Lemma~\ref{lem:K-A2} and $|w|\leq K$ give $\|(w(z)-w(x))\Omega\|\leq(K+1)C^K\eta$ for $w\in s$. Since $\tau_R(w(z))-\tau_R(w(x))=\langle\Omega,(w(z)-w(x))\Omega\rangle$, Cauchy--Schwarz and the choice of $\eta$ bound the difference by $\epsilon/2$. Finally $\tau_R(w(z))=\tau_R(\lambda(w(a)))=\operatorname{tr}(w(a))$, and Lemma~\ref{lem:K-A3} gives the matrices.
+\end{proof}
+
+\begin{theorem}[Embeddable implies matricial]
+\label{thm:K-main}
+\lean{NonmatricialTrace.Connes.matricial_of_tracialEmbedding_K}
+\uses{prop:K-R-matricial,lem:matricial-convex,def:tracial-embedding}
+\leanok
+Let $\algB$ be a unital C*-algebra, let $(M,\tau_M)$ be a finite factor and let $\omega$ be a nonprincipal ultrafilter. Suppose that $M$ has an embedding into $R^\omega$. If $\pi:\algB\to M$ is a unital $*$-homomorphism, $\varphi$ is a linear functional with $\tau_M\circ\pi=\varphi$ and $e$ is a finite tuple in $\algB$, then the pair $(\varphi,e)$ is matricial.
+\end{theorem}
+\begin{proof}
+\uses{prop:K-R-matricial,lem:matricial-convex,def:tracial-embedding}
+\leanok
+Let $\pi_M:M\to R^\omega$ be the embedding. Choose bounded sequences $z_j$ in $R$ representing $\pi_M(\pi(e_j))$. The class of $w(z)$ is $w$ of the classes, which is $\pi_M(\pi(w(e)))$. By the definition of a tracial embedding $\tau_R(w(z)_n)\to\tau_M(\pi(w(e)))=\varphi(w(e))$ along $\omega$. Given $\epsilon$ and a finite set $s$ of words, the set of $n$ with $|\tau_R(w(z_n))-\varphi(w(e))|<\epsilon/2$ for all $w\in s$ lies in $\omega$, so it contains some $n$. Proposition~\ref{prop:K-R-matricial} for the tuple $z_{1,n},\dots,z_{m,n}\in R$ with $\epsilon/2$ finishes the $\epsilon$-approximation. Thus the pair is finitely matricial, and Step~1 of Lemma~\ref{lem:matricial-convex} shows that it is matricial.
+\end{proof}

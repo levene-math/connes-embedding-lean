@@ -13,8 +13,8 @@ Schafhauser~\cite{KPS18}, with spectral rounding as in Frei~\cite{Frei22}. The L
 \uses{def:strategies}
 \lean{NonmatricialTrace.PSSTW.UniversalPVM, NonmatricialTrace.PSSTW.TracialState.comap}
 \leanok
-A unital C*-algebra $U$ with a projective measurement $(e_{xa})_{a\in A}$ for each $x\in X$ is \emph{universal} if every projective measurement $(E_{xa})$
-in a unital C*-algebra $B$ is the image of $(e_{xa})$ under a unital $*$-homomorphism $U\to B$.
+A unital C*-algebra $\algU$ with a projective measurement $(e_{xa})_{a\in A}$ for each $x\in X$ is \emph{universal} if every projective measurement $(E_{xa})$
+in a unital C*-algebra $\algB$ is the image of $(e_{xa})$ under a unital $*$-homomorphism $\algU\to\algB$.
 \end{definition}
 
 \begin{lemma}[Traces on the universal algebra give correlations in $C_{qc}$, {\cite[Corollary 5.6]{PSSTW16}}]
@@ -23,15 +23,15 @@ in a unital C*-algebra $B$ is the image of $(e_{xa})$ under a unital $*$-homomor
 \lean{NonmatricialTrace.PSSTW.UniversalPVM.correlation_mem_Cqc,
   NonmatricialTrace.PSSTW.UniversalPVM.exists_pullback_trace}
 \leanok
-For every tracial state $\tau'$ on a universal algebra $U$, the correlation $\tau'(e_{xa}e_{yb})$ lies in $C_{qc}$. Conversely a tracial strategy
-$(\alg,\tau,E)$ gives a tracial state $\tau'$ on $U$ with $\tau'(e_{xa}e_{yb})=\tau(E_{xa}E_{yb})$.
+For every tracial state $\tau'$ on a universal algebra $\algU$, the correlation $\tau'(e_{xa}e_{yb})$ lies in $C_{qc}$. Conversely a tracial strategy
+$(\alg,\tau,E)$ gives a tracial state $\tau'$ on $\algU$ with $\tau'(e_{xa}e_{yb})=\tau(E_{xa}E_{yb})$.
 \end{lemma}
 
 \begin{proof}
 \uses{lem:tracial-le-co}
 \leanok
-The algebra $U$ with $\tau'$ and $(e_{xa})$ is a tracial strategy, and its GNS strategy has the same correlation
-(Lemma~\ref{lem:tracial-le-co}). For the converse pull $\tau$ back along the homomorphism $U\to\alg$ that sends $e_{xa}$ to $E_{xa}$. The pullback of a tracial state along a unital $*$-homomorphism is a tracial state.
+The algebra $\algU$ with $\tau'$ and $(e_{xa})$ is a tracial strategy, and its GNS strategy has the same correlation
+(Lemma~\ref{lem:tracial-le-co}). For the converse pull $\tau$ back along the homomorphism $\algU\to\alg$ that sends $e_{xa}$ to $E_{xa}$. The pullback of a tracial state along a unital $*$-homomorphism is a tracial state.
 \end{proof}
 
 \subsection{Approximately matricial traces}
@@ -45,7 +45,7 @@ and $\|vu\|_2\leq\|u\|_2$ and $\|uv\|_2\leq\|u\|_2$ whenever $\|v\|\leq1$, for i
 \uses{def:universal-pvm}
 \lean{NonmatricialTrace.KPS.ApproxMatricial, NonmatricialTrace.KPS.ntrFin, NonmatricialTrace.KPS.hs2}
 \leanok
-A tracial state $\tau$ on $U$ is \emph{approximately matricial} when for all
+A tracial state $\tau$ on $\algU$ is \emph{approximately matricial} when for all
 $\varepsilon,\delta>0$ there are $d\geq 1$ and positive contractions $a_{xi}\in M_d(\C)$ with
 $\|(a_{xi})^2-a_{xi}\|_2^2\leq\delta$ and $\|\sum_i a_{xi}-1\|_2^2\leq\delta$ for all $x$, and
 $|\tau(e_{xi}e_{yj})-\operatorname{tr}_d(a_{xi}a_{yj})|\leq\varepsilon$ for all $x,y,i,j$. Compare the matrix approximation of amenable traces in \cite[Theorem III.2]{KPS18}.
@@ -57,7 +57,7 @@ $|\tau(e_{xi}e_{yj})-\operatorname{tr}_d(a_{xi}a_{yj})|\leq\varepsilon$ for all 
   NonmatricialTrace.KPS.hs2_conj_unitary_range_aux}
 \leanok
 Let $a\in M_d(\C)$ be a positive contraction. There is a projection $p$ commuting with $a$ such that
-$\|a-p\|_2\leq 2\|a^2-a\|_2$. Moreover $p=ag$ for some matrix $g$, so $ca=0$ implies $cp=0$
+$\|a-p\|_2\leq 2\|a^2-a\|_2$. Moreover we can take $p=ag$ for some matrix $g$, and then $ca=0$ implies $cp=0$
 for every matrix $c$.
 \end{lemma}
 
@@ -95,7 +95,7 @@ contraction close to $a_{m+1}$ because $\|q_ia_{m+1}\|_2$ is small. The last pro
 \uses{def:approx-matricial,thm:pvm-deformation,def:strategies,def:universal-pvm}
 \lean{NonmatricialTrace.KPS.correlation_mem_Cqa_of_approxMatricial, NonmatricialTrace.KPS.ntr_mul_sub_le, NonmatricialTrace.KPS.ntr_correlation_mem_Cq}
 \leanok
-If $\tau$ is an approximately matricial tracial state on $U$, then the correlation
+If $\tau$ is an approximately matricial tracial state on $\algU$, then the correlation
 $p(i,j|x,y)=\tau(e_{xi}e_{yj})$ lies in $C_{qa}$.
 \end{theorem}
 

@@ -5,13 +5,14 @@ version: "v0.4"
 project:
   name: "NonmatricialTrace"
   description: >-
-    A Lean 4 formalisation that there is a tracial state on a unital C*-algebra, together with
-    finitely many elements of the algebra, whose moments are not matricial: they are not the
-    limit along any ultrafilter on the natural numbers of normalised traces of words in matrices
-    of arbitrary positive finite dimension. This is the failure of the Connes embedding property in moment form.
-    NonmatricialTrace/Challenge.lean states the theorem on top
-    of Mathlib alone; NonmatricialTrace/Solution.lean proves it from the library MIPRE (Vidick),
-    imported as a pinned Lake dependency, and a library of universal C*-algebras in this repository.
+    A Lean 4 formalisation of the failure of the Connes embedding property, as follows.
+
+    (1) There is a tracial state on a unital C*-algebra containing finitely many elements whose
+    moments cannot be approximated by normalised matrix traces along an ultrafilter.
+
+    (2) There is a separable II₁ factor that has no trace-preserving embedding into R^ω, the
+    tracial ultrapower of the hyperfinite II₁ factor, for any nonprincipal ultrafilter ω on the
+    natural numbers.
   authors:
     - "Rupert Levene"
   license: "Apache-2.0"
@@ -24,114 +25,106 @@ classification:
 
 sources:
   - title: "MIP* = RE"
-    authors:
-      - "Zhengfeng Ji"
-      - "Anand Natarajan"
-      - "Thomas Vidick"
-      - "John Wright"
-      - "Henry Yuen"
+    authors: ["Zhengfeng Ji", "Anand Natarajan", "Thomas Vidick", "John Wright", "Henry Yuen"]
     id: "arXiv:2001.04383v4"
     type: "paper"
     location: "https://arxiv.org/abs/2001.04383v4"
-    relationship: "background"
-    note: "Used through the formalisation MIPRE, not reproved here."
+    relationship: "adapts"
+    note: >-
+      The halting reduction is used unchanged. The cone/GNS, certificate and separation machinery
+      is adapted to the one-family tracial setting, with additional orthogonality relations,
+      scalar-linear commutators and cone-state completion. MIP* = RE is not re-proved here.
+  - title: "Connes implies Tsirelson: a simple proof"
+    authors: ["Alexander Frei"]
+    id: "arXiv:2209.07940v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2209.07940v1"
+    relationship: "adapts"
+    note: "Lifting in moment form and spectral rounding with constant 2."
   - title: "A synchronous game for binary constraint systems"
-    authors:
-      - "Se-Jin Kim"
-      - "Vern Paulsen"
-      - "Christopher Schafhauser"
+    authors: ["Se-Jin Kim", "Vern Paulsen", "Christopher Schafhauser"]
     id: "doi:10.1063/1.4996867"
     type: "paper"
     location: "https://doi.org/10.1063/1.4996867"
-    relationship: "background"
-    note: "Deformation of approximate projective measurements (Lemmas III.4, III.5, Theorem III.6)."
+    relationship: "adapts"
+    note: "The approximate projective-measurement deformation used in the formal proof."
   - title: "Estimating quantum chromatic numbers"
-    authors:
-      - "Vern I. Paulsen"
-      - "Simone Severini"
-      - "Daniel Stahlke"
-      - "Ivan G. Todorov"
-      - "Andreas Winter"
+    authors: ["Vern I. Paulsen", "Simone Severini", "Daniel Stahlke", "Ivan G. Todorov", "Andreas Winter"]
     id: "doi:10.1016/j.jfa.2016.01.010"
     type: "paper"
     location: "https://doi.org/10.1016/j.jfa.2016.01.010"
     relationship: "background"
-    note: "Corollary 5.6: synchronous commuting correlations and tracial states."
-  - title: "Connes implies Tsirelson: a simple proof"
-    authors:
-      - "Alexander Frei"
-    id: "arXiv:2209.07940v1"
+    note: "The trace-to-correlation correspondence on the universal PVM algebra (Corollary 5.6)."
+  - title: "Synchronous correlation matrices and Connes' embedding conjecture"
+    authors: ["Ken J. Dykema", "Vern I. Paulsen"]
+    id: "doi:10.1063/1.4936751"
     type: "paper"
-    location: "https://arxiv.org/abs/2209.07940v1"
-    relationship: "background"
-    note: "The overall synchronous route, the lifting step from the Connes ultrapower to matrices, and the optimal constant 2 in spectral rounding (Lemma 3.3)."
-  - title: "Tensor products of C*-algebras and operator spaces: the Connes-Kirchberg problem"
-    authors:
-      - "Gilles Pisier"
+    location: "https://doi.org/10.1063/1.4936751"
+    relationship: "adapts"
+    note: "The tracial characterization and attainment, adapted to the tracial cone (Proposition 4.2)."
+  - title: "C*-algebras and operator theory"
+    authors: ["Gerard J. Murphy"]
+    id: "doi:10.1016/C2009-0-22289-6"
     type: "book"
+    location: "https://doi.org/10.1016/C2009-0-22289-6"
+    relationship: "adapts"
+    note: "Bicommutant and self-adjoint Kaplansky density, following Chapter 4."
+  - title: "Classification of injective factors. Cases II₁, II∞, IIIλ, λ ≠ 1"
+    authors: ["Alain Connes"]
+    id: "doi:10.2307/1971057"
+    type: "paper"
+    location: "https://doi.org/10.2307/1971057"
     relationship: "background"
-    note: "Section 12.1 and Kirchberg's criterion: the relation to the Connes embedding property."
-
+    note: "The original Connes embedding problem."
 related_formalizations:
   - id: "https://github.com/vidick/MIPRE-formalization"
     relationship: "builds-on"
     note: >-
-      Thomas Vidick's formalisation of MIP* = RE (Palomar entry PALOMAR-2026-10-09-000012), a pinned
-      Lake dependency at 5926bdff5db621f44682a101007ef2fe3ae8d970. Used unchanged for synchronous games,
-      the commuting-operator and tracial values, the halting reduction, the cone and its separation lemma,
-      the GNS strategy of a cone state and the coded polynomial arithmetic. The tracial cone, the certificates
-      for the tracial value, the coded check, the Kleene fixed-point separation for the tracial value and the
-      GNS completion into a tracial strategy are written here, following MIPRE's proofs for the commuting-operator
-      value. Blueprint Section 2 gives the comparison.
+      Palomar entry PALOMAR-2026-10-09-000012, pinned at
+      5926bdff5db621f44682a101007ef2fe3ae8d970. It supplies the cone/GNS construction, Tsirelson
+      separation, halting reduction and coded certificate machinery. The tracial adaptations and
+      universal-PVM/Connes assembly are work here; see Blueprint Section 2.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "other"
+    note: >-
+      Guide only, not a dependency. Its current toolchain (v4.37.0-rc1) differs from the pinned
+      MIPRE toolchain (v4.35.0-rc3).
 
 status:
-  scope: >-
-    The Challenge theorem is formalised in full. The Challenge states non-matriciality of the
-    moments of a tracial state; its equivalence with the failure of the Connes embedding property
-    is an informal remark and is not formalised.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - "NonmatricialTrace.Challenge.not_all_matricial"
+    - declaration: "NonmatricialTrace.Challenge.not_all_matricial"
+    - declaration: "NonmatricialTrace.ConnesChallenge.exists_II1_factor_not_embeddable"
 
 automation:
   methods:
     - method: "agent"
-      models: ["Claude (Anthropic), several model versions, which wrote most of the Lean and of the blueprint"]
-      framework: "Claude Code"
-      tool_setup: "Agentic Lean development driven by a blueprint."
-    - method: "agent"
-      models: ["Kimi K3.1 Pro (Moonshot AI, via Open Math)"]
-      framework: "OpenCode"
+      models:
+        - "Claude (Anthropic)"
+        - "Kimi models (Moonshot AI), including K3.1 Pro"
+      framework: "Claude Code and OpenCode"
       tool_setup: >-
-        Separate read-only hostile source reviews and final Palomar packaging checks.
-      prompting_notes: "Reviews and packaging checks, with boundary self-test, documentation and mechanical-audit fixes. The same models also contributed parts of the UnivCStar library, see the notes below."
-    - method: "manual"
-      tool_setup: "Human review of modelling decisions and of the statement."
-  spend_usd: "subscription-based"
-  notes: "The UnivCStar library was in part proved by Open Math model workers (AI models served through Open Math, an AI model hosting service)."
+        AI coding agents assisted with the formalisation, blueprint, review and publication work.
+        The author directed the mathematical development and modelling decisions.
 
 fidelity:
   divergences: >-
-    Matricial is stated in moment form with an ultrafilter on the natural numbers and unbounded
-    matrices; this gives the usual microstate condition (the docstring explains the truncation).
-    The Challenge quantifies over C*-algebras in Type (universe 0).
+    The moment predicate permits arbitrary matrix approximants, without an operator-norm bound.
+    Bounded approximants from the usual microstate formulation are therefore a special case, so
+    failure of this predicate is formally stronger than failure of the bounded-witness version.
+    The statements use C*-algebras and Hilbert spaces in Type (universe 0). Nonprincipal
+    ultrafilters are encoded by ω ≤ Filter.cofinite. Normality of a trace is encoded by a
+    square-summable sequence ξ and the associated sum of vector states. The general equivalence
+    of the two formulations is not formalised.
 
 review:
   status: "self-assessed, with mechanical audits"
   reviewers:
     - "none"
   notes: >-
-    No independent human review of the Lean has been performed. Two separate read-only AI source
-    reviews, by the models listed above, found no substantive mathematical defect in the Challenge/Solution pair or the bridge
-    chain; low-severity documentation and guard-coverage findings were corrected. The Challenge
-    and Solution were compared with lake comparator using the committed Git dependency;
-    Lean's kernel, NanoDa and con-ron all accepted the Solution. An unpublished script that flags definitions relying on Lean default junk values scanned 233 local declarations; its five findings were manually checked and are justified totalisations or
-    nonconstructive choices, including the bounded and nonempty universal seminorm. The
-    public-boundary self-test normalizedTrace_isMatricial proves the predicate for every
-    finite family in every positive finite matrix dimension. The permitted axioms are propext,
-    Quot.sound and Classical.choice.
+    Read-only AI reviews covered the statements and proofs. No independent human review is claimed.
 
 alignment:
   namespace: "NonmatricialTrace"
@@ -140,7 +133,17 @@ alignment:
       lean: "NonmatricialTrace.Challenge.not_all_matricial"
       module: "NonmatricialTrace.Solution"
       status: "proved"
-      note: "The failure of the Connes embedding property in moment form (informal equivalence)."
+      note: "Moment form."
+    - source: "There is a separable II₁ factor with no trace-preserving embedding into Rω for any nonprincipal ultrafilter"
+      lean: "NonmatricialTrace.Connes.exists_II1_factor_not_embeddable"
+      module: "NonmatricialTrace.Connes.Final"
+      status: "proved"
+      note: "The library theorem."
+    - source: "The original Connes statement in the second Palomar entry"
+      lean: "NonmatricialTrace.ConnesChallenge.exists_II1_factor_not_embeddable"
+      module: "NonmatricialTrace.ConnesSolution"
+      status: "proved"
+      note: "The standalone public statement; the library theorem is transported without changing it."
 
 acknowledgements: >-
-  Mathlib and the Lean FRO; Thomas Vidick, whose MIPRE formalisation this builds on.
+  Mathlib, the Lean FRO, and Thomas Vidick for MIPRE.

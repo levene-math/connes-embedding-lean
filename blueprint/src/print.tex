@@ -2,8 +2,14 @@
 \documentclass[a4paper]{article}
 
 \usepackage[a4paper,margin=1.3in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[scaled=0.92]{inconsolata}
+% Lean declaration names may contain Unicode. Use an OpenType font and engine pair
+% which preserves those characters in both the visible text and embedded links.
+\usepackage{fontspec}
+\setmonofont{Noto Sans Mono}[
+  Scale=MatchLowercase,
+  ItalicFont={Noto Sans Mono}, ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont={Noto Sans Mono Bold}, BoldItalicFeatures={FakeSlant=0.2}
+]
 \usepackage{expl3}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage{enumitem}
@@ -18,7 +24,7 @@
 \input{macros/print}
 \setlength{\emergencystretch}{3em}
 
-\title{\texttt{NonmatricialTrace}: a Lean blueprint}
+\title{Failure of the Connes embedding property:\\ a Lean blueprint}
 \author{Rupert Levene}
 \date{}
 

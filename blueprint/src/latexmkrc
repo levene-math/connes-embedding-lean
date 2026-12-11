@@ -2,6 +2,7 @@
 #
 # -halt-on-error makes a failing build stop at the first error, so that the error is the last
 # line of the log, instead of producing a PDF with unresolved references and a late exit code 1.
-$pdf_mode = 1;
-$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error';
+# LuaLaTeX supports the Unicode Lean declaration names used by the print macros.
+$pdf_mode = 4;
+$lualatex = 'lualatex -synctex=1 -interaction=nonstopmode -halt-on-error';
 @default_files = ('print.tex');
