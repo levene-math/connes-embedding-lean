@@ -8,7 +8,7 @@ with Lean core and Mathlib only. The package is called `NonmatricialTrace`.
 
 ## Connes nonembedding
 
-[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-14-000048.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000048)
+[![Palomar: PALOMAR-2026-12-14-000048](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--14--000048-2b7a78.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000048)
 
 [`NonmatricialTrace/ConnesChallenge.lean`](NonmatricialTrace/ConnesChallenge.lean) states the original
 embedding problem of [Connes, 1976](https://doi.org/10.2307/1971057), page 105:
@@ -83,7 +83,7 @@ and reviewed by the author. No independent human review is claimed; see
 
 ## Sources
 
-The development uses MIPRE, Frei's lifting and spectral-rounding arguments, the KPS deformation of
+The development uses [MIPRE](https://github.com/vidick/MIPRE-formalization), Frei's lifting and spectral-rounding arguments, the KPS deformation of
 approximate projective measurements, and the tracial/correlation dictionary of PSSTW. The original
 embedding statement is Connes's 1976 paper linked above; the operator-algebra argument follows
 Murphy, Chapter 4. Full citations are in the blueprint and [`formalization.yaml`](formalization.yaml).
