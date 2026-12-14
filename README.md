@@ -3,10 +3,12 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 A Lean 4 / Mathlib formalisation of the failure of the Connes embedding property.
-There are two independent Palomar results, each stated with Lean core and Mathlib only.
-The package is called `NonmatricialTrace`.
+There are two main results, each stated independently for Palomar submission 
+with Lean core and Mathlib only. The package is called `NonmatricialTrace`.
 
 ## Connes nonembedding
+
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-14-000048.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000048)
 
 [`NonmatricialTrace/ConnesChallenge.lean`](NonmatricialTrace/ConnesChallenge.lean) states the original
 embedding problem of [Connes, 1976](https://doi.org/10.2307/1971057), page 105:
